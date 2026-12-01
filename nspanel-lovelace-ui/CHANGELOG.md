@@ -1,3 +1,14 @@
+## 4.8.14
+
+- Support `navItem1`/`navItem2` on main cards, including status-driven icons and colors, while retaining automatic navigation for unconfigured corners (#1489).
+- Honor hidden-card `navItem1.entity` destinations instead of always navigating back through history (#1470). Icon-only overrides retain the default back action.
+
+- Color weather forecast icons using each forecast condition instead of the current weather (#1496).
+- Correct the `windy-variant` weather icon color (#1497).
+- Honor double-tap unlock and the default card when exiting `screensaver3` (#1494).
+- Fix the legacy AppDaemon `adbase` import (#1498).
+- Update container build and CI dependencies.
+
 ## 4.8.13
 
 - Skip Supervisor-only base-image banner and log-level initialization in standalone containers, preventing Supervisor DNS errors and the fatal empty log_level error.

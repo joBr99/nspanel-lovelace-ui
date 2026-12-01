@@ -120,7 +120,7 @@ class ServiceButtonTests(unittest.TestCase):
     def test_panel_press_resolves_iid_to_card_entry(self):
         module, panel = load_panel()
         entity = ha_cards.HAEntity('pl_PL', SERVICE, self.panel)
-        panel.current_card = types.SimpleNamespace(entities=[entity])
+        panel.current_card = types.SimpleNamespace(entities=[entity], navigation_entities=lambda: [])
         with patch.object(module.ha_control.libs.home_assistant, 'call_service', return_value=True) as call:
             panel.customrecv_event_callback(f'event,buttonPress2,iid.{entity.iid},button')
             call.assert_called_once_with(**CALL)
@@ -199,3 +199,43 @@ class PageSwitchTests(unittest.TestCase):
         panel.updater.active = True
         panel.render_current_page(switchPages=True, requested=True)
         self.assertEqual(self.messages(), [])
+
+    def test_hidden_card_left_destination_overrides_navigation_history(self):
+        panel = self.panel
+        panel.cards = {self.card.iid: self.card}
+        panel.hidden_cards = {}
+        panel.navigate_keys = {'consumption': self.card.iid}
+        for key, next_key in [('daily', 'monthly'), ('monthly', 'power'), ('power', 'daily')]:
+            card = ha_cards.EntitiesCard('en_US', {
+                'type': 'cardGrid', 'key': key, 'entities': [],
+                'navItem1': {'entity': 'navigate.consumption'},
+                'navItem2': {'entity': 'navigate.' + next_key},
+            }, panel)
+            card.hidden = True
+            panel.hidden_cards[card.iid] = card
+            panel.navigate_keys[key] = card.iid
+        panel.current_card = self.card
+        panel.customrecv_event_callback('event,buttonPress2,navigate.daily,button')
+        for expected in ('monthly', 'power'):
+            right_destination = panel.current_card.gen_nav().split('~')[7]
+            panel.customrecv_event_callback(f'event,buttonPress2,{right_destination},button')
+            self.assertEqual(panel.current_card.navigate_key, expected)
+        left_destination = panel.current_card.gen_nav().split('~')[1]
+        self.assertEqual(left_destination, 'navigate.consumption')
+        panel.customrecv_event_callback(f'event,buttonPress2,{left_destination},button')
+        self.assertIs(panel.current_card, self.card)
+
+    def test_hidden_card_icon_only_override_preserves_back_action(self):
+        panel = self.panel
+        hidden = ha_cards.EntitiesCard('en_US', {
+            'type': 'cardGrid', 'entities': [],
+            'navItem1': {'icon': 'mdi:home', 'color': [255, 0, 0]},
+        }, panel)
+        hidden.hidden = True
+        panel.current_card = hidden
+        panel.privious_cards = [self.card]
+        left = hidden.gen_nav().split('~')
+        self.assertEqual(left[1], 'navigate.UP')
+        self.assertEqual(left[3], '63488')
+        panel.customrecv_event_callback(f'event,buttonPress2,{left[1]},button')
+        self.assertIs(panel.current_card, self.card)

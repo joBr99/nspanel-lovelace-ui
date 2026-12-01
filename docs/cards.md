@@ -147,7 +147,7 @@ hiddenCards:
       - entity: switch.maintenance_mode
 ```
 
-## Hidden-card navigation (4.8.5+)
+## Navigation buttons
 
 Hidden cards retain their left-hand Back/Up button. Configure `navItem2` to add a right-hand button, for example a shortcut to a card with `key: home`:
 
@@ -163,4 +163,31 @@ hiddenCards:
       - entity: light.kitchen
 ```
 
-Main cards continue to use automatic previous/next navigation.
+On main cards, `navItem1` and `navItem2` override the left and right buttons independently. Unconfigured corners keep automatic previous/next navigation. On hidden cards, `navItem1` can override the Back/Up destination; an icon/color-only override keeps the Back/Up action.
+
+Use `status` to display another entity's state while keeping the configured navigation destination. Icons and colors can be mapped by state and refresh when that entity changes. Use `"text:"` for an empty icon.
+
+```yaml
+cards:
+  - type: cardGrid
+    title: Home
+    navItem1:
+      entity: navigate.alarm
+      status: alarm_control_panel.house
+      icon:
+        armed_night: mdi:weather-night
+        disarmed: mdi:shield-off-outline
+      color:
+        armed_night: [255, 0, 0]
+        disarmed: [0, 255, 0]
+    navItem2:
+      entity: navigate.open
+      status: binary_sensor.open_sensors
+      icon:
+        "on": mdi:window-open-variant
+        "off": "text:"
+    entities:
+      - entity: light.kitchen
+```
+
+Define destination cards with `key: alarm` and `key: open`, for example under `hiddenCards`.

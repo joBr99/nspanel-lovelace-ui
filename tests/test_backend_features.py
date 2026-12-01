@@ -211,12 +211,52 @@ class RenderingTests(unittest.TestCase):
         card = ha_cards.EntitiesCard('en_US', config, self.panel)
         card.iid_prev, card.iid_next = 'previous', 'next'
         self.assertIn('navigate.previous', card.gen_nav())
-        self.assertIn('navigate.next', card.gen_nav())
-        self.assertNotIn('navigate.home', card.gen_nav())
+        self.assertNotIn('navigate.next', card.gen_nav())
+        self.assertIn('navigate.home', card.gen_nav())
         card.hidden = True
         self.assertIn('navigate.UP', card.gen_nav())
         self.assertIn('navigate.home', card.gen_nav())
         self.assertIn('navigate.home', card.get_entities())
+
+    def test_main_navigation_status_icons_and_colors_refresh(self):
+        config = {'type': 'cardGrid', 'entities': [],
+                  'navItem1': {'entity': 'navigate.alarm', 'status': 'alarm_control_panel.house',
+                               'icon': {'armed_night': 'mdi:weather-night', 'disarmed': 'mdi:shield-off-outline'},
+                               'color': {'armed_night': [255, 0, 0], 'disarmed': [0, 255, 0]}},
+                  'navItem2': {'entity': 'navigate.open', 'status': 'binary_sensor.open_sensors',
+                               'icon': {'on': 'mdi:window-open-variant', 'off': 'text:'}}}
+        card = ha_cards.EntitiesCard('en_US', config, self.panel)
+        card.iid_prev, card.iid_next = 'previous', 'next'
+        states = {'alarm_control_panel.house': {'state': 'armed_night', 'attributes': {}},
+                  'binary_sensor.open_sensors': {'state': 'on', 'attributes': {}}}
+        with patch.object(self.ha, 'get_entity_data', side_effect=states.get):
+            first = card.gen_nav().split('~')
+            self.assertEqual(len(first), 12)
+            self.assertEqual(first[0:2], ['button', 'navigate.alarm'])
+            self.assertEqual(first[6:8], ['button', 'navigate.open'])
+            self.assertEqual(first[2], ha_cards.get_icon_char('mdi:weather-night'))
+            self.assertEqual(first[3], str(rgb_dec565([255, 0, 0])))
+            states['alarm_control_panel.house']['state'] = 'disarmed'
+            states['binary_sensor.open_sensors']['state'] = 'off'
+            second = card.gen_nav().split('~')
+            self.assertEqual(second[2], ha_cards.get_icon_char('mdi:shield-off-outline'))
+            self.assertEqual(second[3], str(rgb_dec565([0, 255, 0])))
+            self.assertEqual(second[8], '')
+        for entity in states:
+            self.assertIn(entity, card.get_entities())
+        self.assertEqual(len(card.navigation_entities()), 2)
+
+    def test_main_navigation_defaults_and_single_override(self):
+        card = ha_cards.EntitiesCard('en_US', {'type': 'cardGrid', 'entities': []}, self.panel)
+        card.iid_prev, card.iid_next = 'previous', 'next'
+        self.assertIn('navigate.previous', card.gen_nav())
+        self.assertIn('navigate.next', card.gen_nav())
+        card = ha_cards.EntitiesCard('en_US', {'type': 'cardGrid', 'entities': [],
+            'navItem1': {'entity': 'navigate.home'}}, self.panel)
+        card.iid_prev, card.iid_next = 'previous', 'next'
+        self.assertIn('navigate.home', card.gen_nav())
+        self.assertIn('navigate.next', card.gen_nav())
+        self.assertNotIn('navigate.previous', card.gen_nav())
 
     def test_forecast_zero_index_and_multiple_days(self):
         forecast = {'weather.home': {'forecast': [
@@ -390,6 +430,7 @@ class RenderingTests(unittest.TestCase):
         panel = module.LovelaceUIPanel.__new__(module.LovelaceUIPanel)
         panel.updater = types.SimpleNamespace(active=False)
         panel.current_card = Mock()
+        panel.current_card.navigation_entities.return_value = []
         panel.current_card.entities = [types.SimpleNamespace(iid='test', entity_id='light.test', config={})]
         panel.current_card.get_entities.return_value = ['light.test', 'light.other']
         panel.screensaver = Mock()

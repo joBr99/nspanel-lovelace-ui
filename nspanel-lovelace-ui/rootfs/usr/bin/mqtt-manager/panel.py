@@ -92,13 +92,13 @@ class LovelaceUIPanel:
             if hasattr(c, "qrcode"):
                 if c.qrcode.startswith("ha:"):
                     libs.home_assistant.cache_template(c.qrcode)
-            for e in c.entities:
+            for e in c.entities + c.navigation_entities():
                 e.prerender()
         for c in self.hidden_cards.values():
             if hasattr(c, "qrcode"):
                 if c.qrcode.startswith("ha:"):
                     libs.home_assistant.cache_template(c.qrcode)
-            for e in c.entities:
+            for e in c.entities + c.navigation_entities():
                 e.prerender()
         self.screensaver = Screensaver(self.settings["locale"], self.settings["screensaver"], self)
         if self.screensaver.statusIcon1:
@@ -317,7 +317,7 @@ class LovelaceUIPanel:
                 # replace iid with real entity id
                 if entity_id.startswith("iid."):
                     iid = entity_id.split(".")[1]
-                    for e in self.current_card.entities:
+                    for e in self.current_card.entities + self.current_card.navigation_entities():
                         if e.iid == iid:
                             entity_id = e.entity_id
                             entity_config = e.config
@@ -377,7 +377,7 @@ class LovelaceUIPanel:
                 # replace iid with real entity id
                 if entity_id.startswith("iid."):
                     iid = entity_id.split(".")[1]
-                    for e in self.current_card.entities:
+                    for e in self.current_card.entities + self.current_card.navigation_entities():
                         if e.iid == iid:
                             entity_id = e.entity_id
                             if entity_id.startswith("light"):
