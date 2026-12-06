@@ -212,7 +212,9 @@ def _do_connection():
         try:
             ws.close()
             time.sleep(1)
-            ws.run_forever(sslopt={"cert_reqs": ssl.CERT_NONE})
+            # json.loads already rejects invalid text; websocket-client's pure-Python UTF-8
+            # check of every state_changed frame was most of the add-on's CPU time (#1500).
+            ws.run_forever(sslopt={"cert_reqs": ssl.CERT_NONE}, skip_utf8_validation=True)
         except Exception:
             logging.exception("WebSocket connection loop failed")
         time.sleep(10)
