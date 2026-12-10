@@ -1,3 +1,5 @@
+- Subscribe only to the entities used in `panels.yaml` (plus `sun.sun`, and entities looked up at runtime) with Home Assistant's `subscribe_entities`, instead of loading every state and every `state_changed` event (#1465). Set `track_all_entities: true` to restore the previous behavior; it is also the automatic fallback if Home Assistant rejects the subscription.
+
 ## 4.8.14
 
 - Support `navItem1`/`navItem2` on main cards, including status-driven icons and colors, while retaining automatic navigation for unconfigured corners (#1489).
