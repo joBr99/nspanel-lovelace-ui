@@ -1,3 +1,5 @@
+- Make `screensaver: {disable: true}` return the panel to its `defaultCard` when the idle time (`sleepTimeout`) is reached, instead of showing the screensaver page and keeping the page history.
+
 ## 4.8.14
 
 - Support `navItem1`/`navItem2` on main cards, including status-driven icons and colors, while retaining automatic navigation for unconfigured corners (#1489).
