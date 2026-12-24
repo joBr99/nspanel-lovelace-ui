@@ -1,0 +1,45 @@
+include "serial.nx"
+include "commands.nx"
+
+// What the popups of entities do: commands, and closing.
+//
+// A page that includes this file defines:
+//   const PAGE                 its name, as the backend knows it
+//   function handleCommand()   its own commands, such as entityUpdateDetail
+
+on tmSerial.timer:
+  receiveCommand()
+  while (payloadLength > 0) {
+    handleSettings()
+    handleTimeout()
+    if (tInstruction.txt == "dimmode") {
+      dim = dimValueNormal
+    }
+    // handleCommand compares the entity's id with this one
+    spstr strCommand.txt,tTmp.txt,"~",1
+    handleCommand()
+    if (tInstruction.txt == "pageType") {
+      openPage()
+      // the new page takes what is left in the buffer
+      payloadLength = 0
+    } else {
+      receiveCommand()
+    }
+  }
+
+on b0.down:
+  tSend.txt = "event,buttonPress2," + PAGE + ",bExit"
+  sendCommand()
+
+on tc0.down:
+  sleepValue = 0
+
+on tmSleep.timer:
+  if (sleepTimeout != 0) {
+    sleepValue += 1
+    if (sleepTimeout <= sleepValue) {
+      sleepValue = 0
+      tSend.txt = "event,buttonPress2," + PAGE + ",bExit"
+      sendCommand()
+    }
+  }

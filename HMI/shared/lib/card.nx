@@ -1,0 +1,93 @@
+include "serial.nx"
+include "commands.nx"
+
+// What all card pages do: commands, navigation, and going to sleep.
+//
+// A page that includes this file defines:
+//   const PAGE                 its name, as the backend knows it
+//   function handleCommand()   its own commands, such as entityUpd
+
+on tmSerial.timer:
+  receiveCommand()
+  while (payloadLength > 0) {
+    handleSettings()
+    handleTimeout()
+    if (tInstruction.txt == "dimmode") {
+      dim = dimValueNormal
+    }
+    updateNavigation()
+    handleCommand()
+    if (tInstruction.txt == "pageType") {
+      sleepValue = 0
+      openPage()
+      // the new page takes what is left in the buffer
+      payloadLength = 0
+    } else {
+      receiveCommand()
+    }
+  }
+
+// entityUpd~heading~[type~id~icon~color~name~value]x2: the heading, and the
+// navigation buttons.
+function updateNavigation():
+  if (tInstruction.txt == "entityUpd") {
+    spstr strCommand.txt,tHeading.txt,"~",1
+    // left
+    spstr strCommand.txt,tTmp.txt,"~",2
+    if (tTmp.txt == "delete" || tTmp.txt == "") {
+      vis bPrev,0
+    } else {
+      spstr strCommand.txt,nent1.txt,"~",3
+      spstr strCommand.txt,bPrev.txt,"~",4
+      spstr strCommand.txt,tTmp.txt,"~",5
+      covx tTmp.txt,sys0,0,0
+      bPrev.pco = sys0
+      vis bPrev,1
+    }
+    // right
+    spstr strCommand.txt,tTmp.txt,"~",8
+    if (tTmp.txt == "delete" || tTmp.txt == "") {
+      vis bNext,0
+    } else {
+      spstr strCommand.txt,nent2.txt,"~",9
+      spstr strCommand.txt,bNext.txt,"~",10
+      spstr strCommand.txt,tTmp.txt,"~",11
+      covx tTmp.txt,sys0,0,0
+      bNext.pco = sys0
+      vis bNext,1
+    }
+  }
+
+on tmSleep.timer:
+  if (sleepTimeout != 0 && dimValue != dim) {
+    sleepValue += 1
+    if (sleepTimeout <= sleepValue) {
+      sleepValue = 0
+      dim = dimValue
+      tSend.txt = "event,sleepReached," + PAGE
+      sendCommand()
+    }
+  }
+
+on tc0.down:
+  sleepValue = 0
+
+on bPrev.down:
+  tSend.txt = "event,buttonPress2," + nent1.txt + ",button"
+  sendCommand()
+
+on bNext.down:
+  tSend.txt = "event,buttonPress2," + nent2.txt + ",button"
+  sendCommand()
+
+on mSwipePrev.down:
+  tSend.txt = "event,buttonPress2," + nent1.txt + ",button"
+  sendCommand()
+
+on mSwipeUp.down:
+  tSend.txt = "event,buttonPress2," + nent1.txt + ",button"
+  sendCommand()
+
+on mSwipeNext.down:
+  tSend.txt = "event,buttonPress2," + nent2.txt + ",button"
+  sendCommand()

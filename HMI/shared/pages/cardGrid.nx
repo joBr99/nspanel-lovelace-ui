@@ -1,0 +1,79 @@
+include "../lib/card.nx" strict
+include "../lib/tiles/tile1.nx" strict
+include "../lib/tiles/tile2.nx" strict
+include "../lib/tiles/tile3.nx" strict
+include "../lib/tiles/tile4.nx" strict
+include "../lib/tiles/tile5.nx" strict
+include "../lib/tiles/tile6.nx" strict
+const PAGE = "cardGrid"
+
+on cardGrid.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  dim = dimValueNormal
+  //remove background & activate reparse mode
+  vis p0,0
+  recmod = 1
+  baud = 115200
+  //debug stuff
+  vis tTmp,0
+  vis tSend,0
+  vis tInstruction,0
+  vis tId,0
+  hideTiles()
+  vis bPrev,0
+  vis bNext,0
+  cardGrid.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 42; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpd") {
+    updateTile1()
+    updateTile2()
+    updateTile3()
+    updateTile4()
+    updateTile5()
+    updateTile6()
+  }
+
+function hideTiles():
+  vis bEntity1,0
+  vis tEntity1,0
+  vis bEntity2,0
+  vis tEntity2,0
+  vis bEntity3,0
+  vis tEntity3,0
+  vis bEntity4,0
+  vis tEntity4,0
+  vis bEntity5,0
+  vis tEntity5,0
+  vis bEntity6,0
+  vis tEntity6,0
+
+on mSpecial.down:
+  sys2 = sys2 + 1
+  sys2 %= 10
+  //n0.val=sys2
+  if (sys2 == 9) {
+    page pageTest
+  }
+
+on tmLP.timer:
+  if (tTmp.txt == "light") {
+    if (featNewSliders == 1) {
+      page popupLightNew
+    } else {
+      page popupLight
+    }
+  }
+  if (tTmp.txt == "fan") {
+    page popupFan
+  }
+  if (tTmp.txt == "shutter") {
+    page popupShutter
+  }

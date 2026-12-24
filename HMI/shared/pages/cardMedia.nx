@@ -1,0 +1,444 @@
+include "../lib/card.nx" strict
+const PAGE = "cardMedia"
+
+on cardMedia.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  dim = dimValueNormal
+  vis p0,0
+  vis tSend,0
+  vis tInstruction,0
+  vis tTmp,0
+  vis tId,0
+  vis t5,0
+  vis tShuffle,0
+  vis bPrev,0
+  vis bNext,0
+  vis bEntity1,0
+  vis bEntity2,0
+  vis bEntity3,0
+  vis bEntity4,0
+  vis bEntity5,0
+  vis bEntity6,0
+  cardMedia.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 54; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+  }
+  if (defaultBcoColor == 0) {
+    hVolume.pic = @pic(picture-0014)
+    hVolume.pic1 = @pic(picture-0013)
+    hVolume.pic2 = @pic(picture-0015)
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpd") {
+    //entity name
+    spstr strCommand.txt,entn.txt,"~",14
+    //title
+    spstr strCommand.txt,tTitle.txt,"~",15
+    //title farbe
+    spstr strCommand.txt,tTmp.txt,"~",16
+    if (tTmp.txt != "") {
+      covx tTmp.txt,tTitle.pco,0,0
+    }
+    //author
+    spstr strCommand.txt,tAuthor.txt,"~",17
+    //author farbe
+    spstr strCommand.txt,tTmp.txt,"~",18
+    if (tTmp.txt != "") {
+      covx tTmp.txt,tAuthor.pco,0,0
+    }
+    //volume
+    spstr strCommand.txt,tTmp.txt,"~",19
+    covx tTmp.txt,sys0,0,0
+    hVolume.val = sys0
+    //icon
+    spstr strCommand.txt,tPlayPause.txt,"~",20
+    // on off button
+    spstr strCommand.txt,tTmp.txt,"~",21
+    if (tTmp.txt == "disable") {
+      vis t5,0
+    } else {
+      vis t5,1
+      covx tTmp.txt,t5.pco,0,0
+    }
+    // shuffel btn
+    spstr strCommand.txt,tTmp.txt,"~",22
+    if (tTmp.txt == "disable") {
+      vis tShuffle,0
+    } else {
+      vis tShuffle,1
+      tShuffle.txt = tTmp.txt
+    }
+    // get Type
+    spstr strCommand.txt,type1.txt,"~",23
+    // get internal name
+    spstr strCommand.txt,entn1.txt,"~",24
+    if (type1.txt == "delete" || type1.txt == "") {
+      vis tEntity1,0
+      vis bEntity1,0
+    } else {
+      // change icon
+      spstr strCommand.txt,bEntity1.txt,"~",25
+      vis bEntity1,1
+      // way to get force font adjustment
+      strlen bEntity1.txt,sys0
+      //check 2nd last char for ¬
+      substr bEntity1.txt,tTmp.txt,sys0-2,1
+      if (tTmp.txt == "¬") {
+        substr bEntity1.txt,tTmp.txt,sys0-1,1
+        covx tTmp.txt,sys1,0,0
+        bEntity1.font = sys1
+        substr bEntity1.txt,bEntity1.txt,0,sys0-2
+      }
+      // change icon color
+      spstr strCommand.txt,tTmp.txt,"~",26
+      covx tTmp.txt,sys0,0,0
+      bEntity1.pco = sys0
+      // set name
+      spstr strCommand.txt,tEntity1.txt,"~",27
+      vis tEntity1,1
+    }
+    // get Type
+    spstr strCommand.txt,type2.txt,"~",29
+    // get internal name
+    spstr strCommand.txt,entn2.txt,"~",30
+    if (type2.txt == "delete" || type2.txt == "") {
+      vis tEntity2,0
+      vis bEntity2,0
+    } else {
+      // change icon
+      spstr strCommand.txt,bEntity2.txt,"~",31
+      vis bEntity2,1
+      // way to get force font adjustment
+      strlen bEntity2.txt,sys0
+      //check 2nd last char for ¬
+      substr bEntity2.txt,tTmp.txt,sys0-2,1
+      if (tTmp.txt == "¬") {
+        substr bEntity2.txt,tTmp.txt,sys0-1,1
+        covx tTmp.txt,sys1,0,0
+        bEntity2.font = sys1
+        substr bEntity2.txt,bEntity2.txt,0,sys0-2
+      }
+      // change icon color
+      spstr strCommand.txt,tTmp.txt,"~",32
+      covx tTmp.txt,sys0,0,0
+      bEntity2.pco = sys0
+      // set name
+      spstr strCommand.txt,tEntity2.txt,"~",33
+      vis tEntity2,1
+    }
+    // get Type
+    spstr strCommand.txt,type3.txt,"~",35
+    // get internal name
+    spstr strCommand.txt,entn3.txt,"~",36
+    if (type3.txt == "delete" || type3.txt == "") {
+      vis tEntity3,0
+      vis bEntity3,0
+    } else {
+      // change icon
+      spstr strCommand.txt,bEntity3.txt,"~",37
+      vis bEntity3,1
+      // way to get force font adjustment
+      strlen bEntity3.txt,sys0
+      //check 2nd last char for ¬
+      substr bEntity3.txt,tTmp.txt,sys0-2,1
+      if (tTmp.txt == "¬") {
+        substr bEntity3.txt,tTmp.txt,sys0-1,1
+        covx tTmp.txt,sys1,0,0
+        bEntity3.font = sys1
+        substr bEntity3.txt,bEntity3.txt,0,sys0-2
+      }
+      // change icon color
+      spstr strCommand.txt,tTmp.txt,"~",38
+      covx tTmp.txt,sys0,0,0
+      bEntity3.pco = sys0
+      // set name
+      spstr strCommand.txt,tEntity3.txt,"~",39
+      vis tEntity3,1
+    }
+    // get Type
+    spstr strCommand.txt,type4.txt,"~",41
+    // get internal name
+    spstr strCommand.txt,entn4.txt,"~",42
+    if (type4.txt == "delete" || type4.txt == "") {
+      vis tEntity4,0
+      vis bEntity4,0
+    } else {
+      // change icon
+      spstr strCommand.txt,bEntity4.txt,"~",43
+      vis bEntity4,1
+      // way to get force font adjustment
+      strlen bEntity4.txt,sys0
+      //check 2nd last char for ¬
+      substr bEntity4.txt,tTmp.txt,sys0-2,1
+      if (tTmp.txt == "¬") {
+        substr bEntity4.txt,tTmp.txt,sys0-1,1
+        covx tTmp.txt,sys1,0,0
+        bEntity4.font = sys1
+        substr bEntity4.txt,bEntity4.txt,0,sys0-2
+      }
+      // change icon color
+      spstr strCommand.txt,tTmp.txt,"~",44
+      covx tTmp.txt,sys0,0,0
+      bEntity4.pco = sys0
+      // set name
+      spstr strCommand.txt,tEntity4.txt,"~",45
+      vis tEntity4,1
+    }
+    // get Type
+    spstr strCommand.txt,type5.txt,"~",47
+    // get internal name
+    spstr strCommand.txt,entn5.txt,"~",48
+    if (type5.txt == "delete" || type5.txt == "") {
+      vis tEntity5,0
+      vis bEntity5,0
+    } else {
+      // change icon
+      spstr strCommand.txt,bEntity5.txt,"~",49
+      vis bEntity5,1
+      // way to get force font adjustment
+      strlen bEntity5.txt,sys0
+      //check 2nd last char for ¬
+      substr bEntity5.txt,tTmp.txt,sys0-2,1
+      if (tTmp.txt == "¬") {
+        substr bEntity5.txt,tTmp.txt,sys0-1,1
+        covx tTmp.txt,sys1,0,0
+        bEntity5.font = sys1
+        substr bEntity5.txt,bEntity5.txt,0,sys0-2
+      }
+      // change icon color
+      spstr strCommand.txt,tTmp.txt,"~",50
+      covx tTmp.txt,sys0,0,0
+      bEntity5.pco = sys0
+      // set name
+      spstr strCommand.txt,tEntity5.txt,"~",51
+      vis tEntity5,1
+    }
+    // get Type
+    spstr strCommand.txt,type6.txt,"~",53
+    // get internal name
+    spstr strCommand.txt,entn6.txt,"~",54
+    if (type6.txt == "delete" || type6.txt == "") {
+      vis tEntity6,0
+      vis bEntity6,0
+    } else {
+      // change icon
+      spstr strCommand.txt,bEntity6.txt,"~",55
+      vis bEntity6,1
+      // way to get force font adjustment
+      strlen bEntity6.txt,sys0
+      //check 2nd last char for ¬
+      substr bEntity6.txt,tTmp.txt,sys0-2,1
+      if (tTmp.txt == "¬") {
+        substr bEntity6.txt,tTmp.txt,sys0-1,1
+        covx tTmp.txt,sys1,0,0
+        bEntity6.font = sys1
+        substr bEntity6.txt,bEntity6.txt,0,sys0-2
+      }
+      // change icon color
+      spstr strCommand.txt,tTmp.txt,"~",56
+      covx tTmp.txt,sys0,0,0
+      bEntity6.pco = sys0
+      // set name
+      spstr strCommand.txt,tEntity6.txt,"~",57
+      vis tEntity6,1
+    }
+  }
+
+on t2.down:
+  // event,buttonPress2,entn,media-next
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "media-next"
+  sendCommand()
+
+on tPlayPause.down:
+  // event,buttonPress2,entn,media-pause
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "media-pause"
+  sendCommand()
+
+on t0.down:
+  // event,buttonPress2,entn,media-back
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "media-back"
+  sendCommand()
+
+on hVolume.up:
+  tmCooldown.en = 1
+  tmCooldown.tim = 800
+  // event,buttonPress2,internalNameEntity,volumeSlider,50
+  tSend.txt = "event,buttonPress2," + entn.txt + ",volumeSlider,"
+  covx hVolume.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on tmCooldown.timer:
+  tmCooldown.en = 0
+
+on t1.down:
+  hVolume.val = hVolume.val - 1
+  // event,buttonPress2,internalNameEntity,volumeSlider,50
+  tSend.txt = "event,buttonPress2," + entn.txt + ",volumeSlider,"
+  covx hVolume.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on t3.down:
+  hVolume.val = hVolume.val + 1
+  // event,buttonPress2,internalNameEntity,volumeSlider,50
+  tSend.txt = "event,buttonPress2," + entn.txt + ",volumeSlider,"
+  covx hVolume.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on t5.down:
+  // event,buttonPress2,entn,media-next
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "media-OnOff"
+  sendCommand()
+
+on tShuffle.down:
+  // event,buttonPress2,entn,media-next
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "media-shuffle"
+  sendCommand()
+
+on bEntity1.down:
+  tmLP.en = 1
+  tTmp.txt = type1.txt
+  pageIcons.tTmp1.txt = tEntity1.txt
+  pageIcons.tTmp2.txt = entn1.txt
+  pageIcons.tTmp3.txt = bEntity1.txt
+  if (type1.txt == "shutter") {
+    page popupShutter
+  }
+  if (type1.txt == "input_sel") {
+    page popupInSel
+  }
+
+on bEntity1.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn1.txt + ",button"
+  sendCommand()
+
+on bEntity2.down:
+  tmLP.en = 1
+  tTmp.txt = type2.txt
+  pageIcons.tTmp1.txt = tEntity2.txt
+  pageIcons.tTmp2.txt = entn2.txt
+  pageIcons.tTmp3.txt = bEntity2.txt
+  if (type2.txt == "shutter") {
+    page popupShutter
+  }
+  if (type2.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type2.txt == "media_pl") {
+    page popupInSel
+  }
+
+on bEntity2.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",button"
+  sendCommand()
+
+on bEntity3.down:
+  tmLP.en = 1
+  tTmp.txt = type3.txt
+  pageIcons.tTmp1.txt = tEntity3.txt
+  pageIcons.tTmp2.txt = entn3.txt
+  pageIcons.tTmp3.txt = bEntity3.txt
+  if (type3.txt == "shutter") {
+    page popupShutter
+  }
+  if (type3.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type3.txt == "media_pl") {
+    page popupInSel
+  }
+
+on bEntity3.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn3.txt + ",button"
+  sendCommand()
+
+on bEntity4.down:
+  tmLP.en = 1
+  tTmp.txt = type4.txt
+  pageIcons.tTmp1.txt = tEntity4.txt
+  pageIcons.tTmp2.txt = entn4.txt
+  pageIcons.tTmp3.txt = bEntity4.txt
+  if (type4.txt == "shutter") {
+    page popupShutter
+  }
+  if (type4.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type4.txt == "media_pl") {
+    page popupInSel
+  }
+
+on bEntity4.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn4.txt + ",button"
+  sendCommand()
+
+on bEntity5.down:
+  tmLP.en = 1
+  tTmp.txt = type5.txt
+  pageIcons.tTmp1.txt = tEntity5.txt
+  pageIcons.tTmp2.txt = entn5.txt
+  pageIcons.tTmp3.txt = bEntity5.txt
+  if (type5.txt == "shutter") {
+    page popupShutter
+  }
+  if (type5.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type5.txt == "media_pl") {
+    page popupInSel
+  }
+
+on bEntity5.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn5.txt + ",button"
+  sendCommand()
+
+on tmLP.timer:
+  if (tTmp.txt == "light") {
+    page popupLight
+  }
+  if (tTmp.txt == "fan") {
+    page popupFan
+  }
+
+on bEntity6.down:
+  tmLP.en = 1
+  tTmp.txt = type6.txt
+  pageIcons.tTmp1.txt = tEntity6.txt
+  pageIcons.tTmp2.txt = entn6.txt
+  pageIcons.tTmp3.txt = bEntity6.txt
+  if (type6.txt == "shutter") {
+    page popupShutter
+  }
+  if (entn.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type6.txt == "media_pl") {
+    page popupInSel
+  }
+
+on bEntity6.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn6.txt + ",button"
+  sendCommand()

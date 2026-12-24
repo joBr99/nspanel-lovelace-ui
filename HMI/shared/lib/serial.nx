@@ -1,0 +1,56 @@
+// The serial protocol between the panel and the backend.
+//
+// Every message is a frame, in both directions:
+//   55 BB, payload length (2 bytes, low byte first), payload, CRC16 (2 bytes)
+// The payload is a text. A command's fields are separated by "~".
+
+// Takes the next complete frame out of the serial buffer. strCommand gets its
+// payload, and tInstruction the payload's first field. payloadLength is 0 when
+// no complete frame is waiting. Uses sys0 and sys1.
+function receiveCommand():
+  payloadLength = 0
+  sys1 = 1
+  while (payloadLength == 0 && sys1 < usize) {
+    sys0 = sys1 - 1
+    if (u[sys0] == 0x55 && u[sys1] == 0xBB) {
+      // remove garbage in front of the frame
+      udelete sys0
+      sys1 = 1
+      if (3 < usize) {
+        ucopy payloadLength,2,2,0
+        // the position of the frame's last byte: 4 bytes before the payload, 2 after it
+        payloadLength += 5
+        if (payloadLength < usize) {
+          crcrest 1,0xFFFF
+          crcputu 0,payloadLength-1
+          // ucopy only writes two of the number's four bytes
+          sys0 = 0
+          ucopy sys0,payloadLength-1,2,0
+          if (crcval == sys0) {
+            ucopy strCommand.txt,4,payloadLength-5,0
+            spstr strCommand.txt,tInstruction.txt,"~",0
+            // remove the frame before its command runs, which may leave the page
+            udelete payloadLength+1
+          } else {
+            payloadLength = 0
+          }
+        } else {
+          // the rest of the frame has not arrived yet
+          payloadLength = 0
+        }
+      }
+    }
+    sys1++
+  }
+
+// Sends the text in tSend to the backend. Uses sys0.
+function sendCommand():
+  btlen tSend.txt,sys0
+  crcrest 1,0xFFFF
+  crcputh 55 bb
+  crcputs sys0,2
+  crcputs tSend.txt,0
+  printh 55 bb
+  prints sys0,2
+  prints tSend.txt,0
+  prints crcval,2

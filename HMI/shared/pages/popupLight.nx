@@ -1,0 +1,196 @@
+include "../lib/popup.nx" strict
+include "../lib/light.nx" strict
+const PAGE = "popupLight"
+
+on popupLight.load:
+  dim = dimValueNormal
+  //get entitiy name
+  tEntity.txt = pageIcons.tTmp1.txt
+  //get entity id
+  entn.txt = pageIcons.tTmp2.txt
+  tIcon1.txt = pageIcons.tTmp3.txt
+  vis p0,0
+  vis tSend,0
+  vis tTmp,0
+  vis tInstruction,0
+  vis tId,0
+  vis bEffect,0
+  //page open event
+  // event,pageOpenDetail,typeOfPage,tEntityName
+  tSend.txt = "event,pageOpenDetail,popupLight," + entn.txt
+  sendCommand()
+  //disable brightness by default
+  vis t1,0
+  vis t2,0
+  vis hBrightness,0
+  //disable color temp by default
+  vis t4,0
+  vis t3,0
+  vis hTempSlider,0
+  //disable color wheel components by default
+  vis bColor,0
+  vis t0,0
+  vis pColorWheel,0
+  //vis t0,0
+  popupLight.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < COMPONENT_COUNT; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+    if (b[sys0].type == 53 && defaultBcoColor == 0) {
+      b[sys0].pic = @pic(picture-0010)
+      b[sys0].pic2 = @pic(picture-0011)
+    }
+  }
+  if (defaultBcoColor == 0) {
+    useDarkSliders()
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpdateDetail" && entn.txt == tTmp.txt) {
+    // change icon
+    spstr strCommand.txt,tTmp.txt,"~",2
+    if (tTmp.txt != "") {
+      tIcon1.txt = tTmp.txt
+    }
+    //spstr strCommand.txt,tIcon1.txt,"~",2
+    vis tIcon1,1
+    // change icon color
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,sys0,0,0
+    tIcon1.pco = sys0
+    // get Button State
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,sys0,0,0
+    btOnOff1.val = sys0
+    // get Brightness value
+    spstr strCommand.txt,tTmp.txt,"~",5
+    if (tTmp.txt == "disable") {
+      vis t1,0
+      vis t2,0
+      vis hBrightness,0
+    } else {
+      vis t1,1
+      vis t2,1
+      vis hBrightness,1
+      covx tTmp.txt,sys0,0,0
+      if (tmCooldown.en == 0) {
+        hBrightness.val = sys0
+      }
+    }
+    // get ColorTemp value
+    spstr strCommand.txt,tTmp.txt,"~",6
+    if (tTmp.txt == "disable") {
+      vis hTempSlider,0
+      vis t3,0
+      vis t4,0
+      mode_temp.val = 0
+      // mode == 1 is temp controls currently shown
+      if (mode.val == 1) {
+        // switch mode
+        click bColor,1
+        click bColor,0
+      }
+    } else if (tTmp.txt == "unknown") // temp supported, but not in color mode
+    {
+      mode_temp.val = 1
+      // mode == 1 is temp controls currently shown
+      if (mode.val == 1) {
+        // switch mode
+        click bColor,1
+        click bColor,0
+      }
+    } else {
+      mode_temp.val = 1
+      vis hTempSlider,1
+      vis t3,1
+      vis t4,1
+      if (tmCooldown.en == 0) {
+        covx tTmp.txt,sys0,0,0
+        hTempSlider.val = sys0
+      }
+      // mode == 0 is rgb controls currently shown
+      if (mode.val == 0) {
+        // switch mode
+        click bColor,1
+        click bColor,0
+      }
+    }
+    // get Color value
+    spstr strCommand.txt,tTmp.txt,"~",7
+    // disable -> isn't supported
+    if (tTmp.txt == "disable") {
+      vis t0,0
+      vis bColor,0
+      vis pColorWheel,0
+    } else {
+      vis t0,1
+      //only enable bColor button if color temp is also supported
+      if (mode_temp.val == 1) {
+        vis bColor,1
+      }
+      if (mode.val == 0) {
+        vis pColorWheel,1
+      }
+    }
+    // set t0 Color (Localization)
+    spstr strCommand.txt,t0.txt,"~",8
+    // set t4 Temperature (Localization)
+    spstr strCommand.txt,t4.txt,"~",9
+    // set t1 Brightness (Localization)
+    spstr strCommand.txt,t1.txt,"~",10
+    // activate effect button
+    spstr strCommand.txt,tTmp.txt,"~",11
+    if (tTmp.txt == "enable") {
+      vis bEffect,1
+    } else {
+      vis bEffect,0
+    }
+  }
+
+on hBrightness.up:
+  tmCooldown.en = 1
+  tmCooldown.tim = 2500
+  tSend.txt = "event,buttonPress2," + entn.txt + ",brightnessSlider,"
+  covx hBrightness.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on hBrightness.slide:
+  tmCooldown.en = 1
+  tmCooldown.tim = 200
+  tSend.txt = "event,buttonPress2," + entn.txt + ",brightnessSlider,"
+  covx hBrightness.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on bColor.down:
+  if (mode.val == 1) {
+    mode.val = 0
+    //enable color wheel
+    vis pColorWheel,1
+    //disable color temp
+    vis t4,0
+    vis t3,0
+    vis hTempSlider,0
+  } else {
+    mode.val = 1
+    //disable color wheel
+    vis pColorWheel,0
+    if (mode_temp.val == 1) {
+      //enable color temp
+      vis t4,1
+      vis t3,1
+      vis hTempSlider,1
+    }
+  }
+
+on tmCooldown.timer:
+  tmCooldown.en = 0
+
+on bEffect.down:
+  pageIcons.tTmp1.txt = tEntity.txt
+  pageIcons.tTmp2.txt = entn.txt
+  pageIcons.tTmp3.txt = tIcon1.txt
+  page popupInSel

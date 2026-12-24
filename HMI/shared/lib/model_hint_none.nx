@@ -1,0 +1,3 @@
+// For panels that do not show a hint about the configured model.
+function showModelHint():
+  // nothing to show

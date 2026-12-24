@@ -1,0 +1,39 @@
+// What popupLight and popupLightNew have in common.
+
+on pColorWheel.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",colorWheel,"
+  sys0 = tch0
+  sys0 = sys0 - pColorWheel.x
+  covx sys0,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  tSend.txt += "|"
+  sys0 = tch1
+  sys0 = sys0 - pColorWheel.y
+  covx sys0,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  tSend.txt += "|"
+  covx pColorWheel.h,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on hTempSlider.up:
+  tmCooldown.en = 1
+  tmCooldown.tim = 2500
+  tSend.txt = "event,buttonPress2," + entn.txt + ",colorTempSlider,"
+  covx hTempSlider.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on hTempSlider.slide:
+  tmCooldown.en = 1
+  tmCooldown.tim = 200
+  tSend.txt = "event,buttonPress2," + entn.txt + ",colorTempSlider,"
+  covx hTempSlider.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on btOnOff1.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + "," + "OnOff,"
+  covx btOnOff1.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()

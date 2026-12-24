@@ -1,0 +1,137 @@
+include "../lib/popup.nx" strict
+include "../lib/mode_list.nx" strict
+const PAGE = "popupFan"
+
+on popupFan.load:
+  dim = dimValueNormal
+  //get entitiy name
+  tEntity.txt = pageIcons.tTmp1.txt
+  //get entity id
+  entn.txt = pageIcons.tTmp2.txt
+  tIcon1.txt = pageIcons.tTmp3.txt
+  vis p0,0
+  vis tSend,0
+  vis tTmp,0
+  vis tInstruction,0
+  vis tId,0
+  //page open event
+  // event,pageOpenDetail,typeOfPage,tEntityName
+  tSend.txt = "event,pageOpenDetail,popupFan," + entn.txt
+  sendCommand()
+  vis hSpeed,0
+  popupFan.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 24; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+    if (b[sys0].type == 53 && defaultBcoColor == 0) {
+      b[sys0].pic = @pic(picture-0010)
+      b[sys0].pic2 = @pic(picture-0011)
+    }
+  }
+  if (defaultBcoColor == 0) {
+    hSpeed.pic = @pic(picture-0014)
+    hSpeed.pic1 = @pic(picture-0013)
+    hSpeed.pic2 = @pic(picture-0015)
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpdateDetail" && entn.txt == tTmp.txt) {
+    // change icon
+    //spstr strCommand.txt,tIcon1.txt,"~",2
+    vis tIcon1,1
+    // change icon color
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,sys0,0,0
+    tIcon1.pco = sys0
+    // get Button State
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,sys0,0,0
+    btOnOff1.val = sys0
+    // get Speed value
+    spstr strCommand.txt,tTmp.txt,"~",5
+    if (tTmp.txt == "disable") {
+      vis t1,0
+      vis hSpeed,0
+    } else {
+      vis t1,1
+      vis hSpeed,1
+      covx tTmp.txt,sys0,0,0
+      if (tmCooldown.en == 0) {
+        hSpeed.val = sys0
+      }
+    }
+    // set hSpeed maxValue
+    spstr strCommand.txt,tTmp.txt,"~",6
+    covx tTmp.txt,hSpeed.maxval,0,0
+    // set t1 Speed (Localization)
+    spstr strCommand.txt,t1.txt,"~",7
+    //current mode
+    spstr strCommand.txt,vaModeCur.txt,"~",8
+    //mode list
+    spstr strCommand.txt,vaModeList.txt,"~",9
+    if (vaModeList.txt == "") {
+      vis bMode1,0
+      vis bMode2,0
+      vis bMode3,0
+      vis bModeNext,0
+    }
+    if (bMode1.txt == "") {
+      click bModeNext,1
+      click bModeNext,0
+    }
+    bMode1.pco = defaultFontColor
+    bMode2.pco = defaultFontColor
+    bMode3.pco = defaultFontColor
+    if (bMode1.txt == vaModeCur.txt) {
+      bMode1.pco = 1374
+    }
+    if (bMode2.txt == vaModeCur.txt) {
+      bMode2.pco = 1374
+    }
+    if (bMode3.txt == vaModeCur.txt) {
+      bMode3.pco = 1374
+    }
+  }
+
+on hSpeed.up:
+  tmCooldown.en = 1
+  tmCooldown.tim = 2500
+  tSend.txt = "event,buttonPress2," + entn.txt + ",number-set,"
+  covx hSpeed.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on btOnOff1.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + "," + "OnOff,"
+  covx btOnOff1.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on tmCooldown.timer:
+  tmCooldown.en = 0
+
+on bMode1.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos.val - 3
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-preset_modes," + tTmp.txt
+  sendCommand()
+
+on bMode3.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos.val - 1
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-preset_modes," + tTmp.txt
+  sendCommand()
+
+on bMode2.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos.val - 2
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-preset_modes," + tTmp.txt
+  sendCommand()

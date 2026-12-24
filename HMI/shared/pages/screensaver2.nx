@@ -1,0 +1,169 @@
+include "../lib/screensaver.nx" strict
+
+on screensaver2.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  startScreensaver()
+
+on screensaver2.loadend:
+  showModelHint()
+
+function handleCommand():
+  if (tInstruction.txt == "time") {
+    // draw the hint again
+    showModelHint()
+  }
+  if (tInstruction.txt == "weatherUpdate" && tNotifyHead.txt == "" && tNotifyText.txt == "") {
+    //tMainIcon
+    spstr strCommand.txt,tMainIcon.txt,"~",3
+    //tMainIcon Color
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,tMainIcon.pco,0,0
+    //tMainText
+    spstr strCommand.txt,tMainText.txt,"~",6
+    //d1Icon
+    spstr strCommand.txt,d1Icon.txt,"~",9
+    //d1Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",10
+    covx tTmp.txt,d1Icon.pco,0,0
+    //d1Val
+    spstr strCommand.txt,d1Val.txt,"~",12
+    //d2Icon
+    spstr strCommand.txt,d2Icon.txt,"~",15
+    //d2Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",16
+    covx tTmp.txt,d2Icon.pco,0,0
+    //d2Val
+    spstr strCommand.txt,d2Val.txt,"~",18
+    //d3Icon
+    spstr strCommand.txt,d3Icon.txt,"~",21
+    //d3Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",22
+    covx tTmp.txt,d3Icon.pco,0,0
+    //d3Val
+    spstr strCommand.txt,d3Val.txt,"~",24
+    //e1Name
+    spstr strCommand.txt,e1Name.txt,"~",29
+    //e1Icon
+    spstr strCommand.txt,e1Icon.txt,"~",27
+    //e1Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",28
+    covx tTmp.txt,e1Icon.pco,0,0
+    //e1Val
+    spstr strCommand.txt,e1Val.txt,"~",30
+    //e2Name
+    spstr strCommand.txt,e2Name.txt,"~",35
+    //e2Icon
+    spstr strCommand.txt,e2Icon.txt,"~",33
+    //e2Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",34
+    covx tTmp.txt,e2Icon.pco,0,0
+    //e2Val
+    spstr strCommand.txt,e2Val.txt,"~",36
+    //e3Name
+    spstr strCommand.txt,e3Name.txt,"~",41
+    //e3Icon
+    spstr strCommand.txt,e3Icon.txt,"~",39
+    //e3Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",40
+    covx tTmp.txt,e3Icon.pco,0,0
+    //e3Val
+    spstr strCommand.txt,e3Val.txt,"~",42
+    //e4Name
+    spstr strCommand.txt,e4Name.txt,"~",47
+    //e4Icon
+    spstr strCommand.txt,e4Icon.txt,"~",45
+    //e4Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",46
+    covx tTmp.txt,e4Icon.pco,0,0
+    //e4Val
+    spstr strCommand.txt,e4Val.txt,"~",48
+    //e5Name
+    spstr strCommand.txt,e5Name.txt,"~",53
+    //e5Icon
+    spstr strCommand.txt,e5Icon.txt,"~",51
+    //e5Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",52
+    covx tTmp.txt,e5Icon.pco,0,0
+    //e5Val
+    spstr strCommand.txt,e5Val.txt,"~",54
+    //e6Name
+    spstr strCommand.txt,e6Name.txt,"~",59
+    //e6Icon
+    spstr strCommand.txt,e6Icon.txt,"~",57
+    //e6Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",58
+    covx tTmp.txt,e6Icon.pco,0,0
+    //e6Val
+    spstr strCommand.txt,e6Val.txt,"~",60
+    //f1Icon
+    spstr strCommand.txt,f1Icon.txt,"~",63
+    //f1Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",64
+    covx tTmp.txt,f1Icon.pco,0,0
+    //f1Icon intNameEntity
+    spstr strCommand.txt,entn1.txt,"~",62
+    //f2Icon
+    spstr strCommand.txt,f2Icon.txt,"~",69
+    //f2Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",70
+    covx tTmp.txt,f2Icon.pco,0,0
+    //f2Icon intNameEntity
+    spstr strCommand.txt,entn2.txt,"~",68
+    //f3Icon
+    spstr strCommand.txt,f3Icon.txt,"~",75
+    //f3Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",76
+    covx tTmp.txt,f3Icon.pco,0,0
+    //f3Icon intNameEntity
+    spstr strCommand.txt,entn3.txt,"~",74
+    //f4Icon
+    spstr strCommand.txt,f4Icon.txt,"~",81
+    //f4Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",82
+    covx tTmp.txt,f4Icon.pco,0,0
+    //f4Icon intNameEntity
+    spstr strCommand.txt,entn4.txt,"~",80
+    //f5Icon
+    spstr strCommand.txt,f5Icon.txt,"~",87
+    //f5Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",88
+    covx tTmp.txt,f5Icon.pco,0,0
+    //f5Icon intNameEntity
+    spstr strCommand.txt,entn5.txt,"~",86
+  }
+
+on f5Icon.down:
+  tSend.txt = "event,buttonPress2," + entn5.txt + ",button"
+  if (entn5.txt == "") {
+    tSend.txt = "event,buttonPress2,screensaver,bExit," + tTmp.txt
+  }
+  sendCommand()
+
+on f4Icon.down:
+  tSend.txt = "event,buttonPress2," + entn4.txt + ",button"
+  if (entn4.txt == "") {
+    tSend.txt = "event,buttonPress2,screensaver,bExit," + tTmp.txt
+  }
+  sendCommand()
+
+on f2Icon.down:
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",button"
+  if (entn2.txt == "") {
+    tSend.txt = "event,buttonPress2,screensaver,bExit," + tTmp.txt
+  }
+  sendCommand()
+
+on f3Icon.down:
+  tSend.txt = "event,buttonPress2," + entn3.txt + ",button"
+  if (entn3.txt == "") {
+    tSend.txt = "event,buttonPress2,screensaver,bExit," + tTmp.txt
+  }
+  sendCommand()
+
+on f1Icon.down:
+  tSend.txt = "event,buttonPress2," + entn1.txt + ",button"
+  if (entn1.txt == "") {
+    tSend.txt = "event,buttonPress2,screensaver,bExit," + tTmp.txt
+  }
+  sendCommand()

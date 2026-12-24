@@ -1,0 +1,81 @@
+include "../lib/screensaver.nx" strict
+
+on screensaver3.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  startScreensaver()
+
+on screensaver3.loadend:
+  showModelHint()
+
+function handleCommand():
+  if (tInstruction.txt == "weatherUpdate" && tNotifyHead.txt == "" && tNotifyText.txt == "") {
+    //tMainIcon
+    spstr strCommand.txt,tMainIcon.txt,"~",3
+    tMainIconAlt.txt = tMainIcon.txt
+    //tMainIcon Color
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,tMainIcon.pco,0,0
+    tMainIconAlt.pco = tMainIcon.pco
+    //tMainText
+    spstr strCommand.txt,tMainText.txt,"~",5
+    //tMainTextAlt.txt=tMainText.txt
+    //tForecast1
+    spstr strCommand.txt,tForecast1.txt,"~",11
+    //tF1Icon
+    spstr strCommand.txt,tF1Icon.txt,"~",9
+    tF1IconAlt.txt = tF1Icon.txt
+    //tF1Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",10
+    covx tTmp.txt,tF1Icon.pco,0,0
+    tF1IconAlt.pco = tF1Icon.pco
+    if (tMainText.txt != "") {
+      vis tMainIcon,1
+      vis tMainIconAlt,0
+      vis tMainText,1
+    } else {
+      vis tMainIcon,0
+      vis tMainIconAlt,1
+      vis tMainText,0
+    }
+    if (tForecast1.txt != "") {
+      vis tF1Icon,1
+      vis tF1IconAlt,0
+      vis tForecast1,1
+    } else {
+      vis tF1Icon,0
+      vis tF1IconAlt,1
+      vis tForecast1,0
+    }
+  }
+  if (tInstruction.txt == "color" && tNotifyHead.txt == "" && tNotifyText.txt == "") {
+    spstr strCommand.txt,tTmp.txt,"~",1
+    covx tTmp.txt,tTime.bco,0,0
+    if (tTime.bco != screensaver3.bco) {
+      screensaver3.bco = tTime.bco
+      tAMPM.bco = tTime.bco
+      tDate.bco = tTime.bco
+      tMainIcon.bco = tTime.bco
+      tMainText.bco = tTime.bco
+      tMainIconAlt.bco = tTime.bco
+      tIcon1.bco = tTime.bco
+      tIcon2.bco = tTime.bco
+      tForecast1.bco = tTime.bco
+      tF1Icon.bco = tTime.bco
+      tTimeAdd.bco = tTime.bco
+    }
+    spstr strCommand.txt,tTmp.txt,"~",2
+    covx tTmp.txt,tTime.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,tAMPM.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,tDate.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",5
+    covx tTmp.txt,tMainText.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",6
+    covx tTmp.txt,tForecast1.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",14
+    covx tTmp.txt,t10.bco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",16
+    covx tTmp.txt,tTimeAdd.pco,0,0
+  }

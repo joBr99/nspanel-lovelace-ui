@@ -1,0 +1,87 @@
+// The project's page file defines:
+//   const MODEL   the panel's model, as the backend knows it
+
+include "../lib/serial.nx"
+include "../lib/commands.nx"
+
+on pageStartup.load:
+  vis p0,0
+  recmod = 1
+  bauds = 115200
+  vis tSend,0
+  vis tInstruction,0
+  vis tTmp,0
+  vis tId,0
+  vis bSendStartup,0
+  vis frame_ptr,0
+  vis spinner_w,0
+  vis frapic_w,0
+  vis usual_cnt,0
+  vis tMsg2,0
+  vis tMsg3,0
+  vis tVersion,0
+  dim = 100
+
+on pageStartup.loadend:
+  //send messages
+  prepareStartup()
+  sendCommand()
+
+on tmSerial.timer:
+  receiveCommand()
+  while (payloadLength > 0) {
+    handleSettings()
+    handleTimeout()
+    if (tInstruction.txt == "dimmode") {
+      dim = dimValueNormal
+      spstr strCommand.txt,tTmp.txt,"~",5
+      if (tTmp.txt != "") {
+        covx tTmp.txt,featNewSliders,0,0
+      }
+    }
+    if (tInstruction.txt == "pageType") {
+      dim = 100
+      openPage()
+      // the new page takes what is left in the buffer
+      payloadLength = 0
+    } else {
+      receiveCommand()
+    }
+  }
+
+on tmSpinner.timer:
+  xpic mSpinner.x,mSpinner.y,spinner_w.val,140,frame_ptr.val,0,@pic(picture-0009) // draw the current frame
+  frame_ptr.val = (frame_ptr.val + spinner_w.val) % frapic_w.val // advance the pointer to the next frame in the pic resource and roll over at the end
+  doevents // finish drawing before next timer event triggers
+  if (frame_ptr.val == 1820) {
+    usual_cnt.val += 1
+    sys0 = usual_cnt.val % 5
+    if (sys0 == 0) {
+      // retry sending startup messages
+      prepareStartup()
+      sendCommand()
+    }
+  }
+  if (usual_cnt.val == 10) {
+    vis tMsg2,1
+    vis tMsg3,1
+  }
+
+on mSpinner.down:
+  sys2 = sys2 + 1
+  sys2 %= 10
+  //n0.val=sys2
+  if (sys2 == 9) {
+    page pageTest
+  }
+
+on bSendStartup.down:
+  prepareStartup()
+  sendCommand()
+
+// Puts the event that asks the backend for a page in tSend.
+function prepareStartup():
+  recmod = 1
+  bauds = 115200
+  // startup event
+  tSend.txt = "event,startup," + tVersion.txt + "," + MODEL

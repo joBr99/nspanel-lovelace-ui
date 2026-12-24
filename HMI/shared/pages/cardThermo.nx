@@ -1,0 +1,331 @@
+include "../lib/card.nx" strict
+const PAGE = "cardThermo"
+
+on cardThermo.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  dim = dimValueNormal
+  vis p0,0
+  vis tSend,0
+  vis tInstruction,0
+  vis tTmp,0
+  vis tId,0
+  vis xTempMin1,0
+  vis xTempMax1,0
+  vis xTempStep1,0
+  //tEntity.txt=tHeading.txt
+  // disable all buttons
+  vis bt0,0
+  vis bt1,0
+  vis bt2,0
+  vis bt3,0
+  vis bt4,0
+  vis bt5,0
+  vis bt6,0
+  vis bt7,0
+  vis tCF2,0
+  vis bUp2,0
+  vis bDown2,0
+  vis xTempDest2,0
+  vis tCF1,0
+  vis btUp1,0
+  vis btDown1,0
+  vis xTempDest1,0
+  vis bPrev,0
+  vis bNext,0
+  cardThermo.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 53; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116 || b[sys0].type == 59) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+    if (b[sys0].type == 53) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].bco2 = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpd") {
+    //entity name
+    spstr strCommand.txt,entn.txt,"~",14
+    //currentTemp
+    spstr strCommand.txt,tCurTemp.txt,"~",15
+    //dstTemp
+    spstr strCommand.txt,tTmp.txt,"~",16
+    covx tTmp.txt,xTempDest1.val,0,0
+    xTempDest.val = xTempDest1.val
+    //status
+    spstr strCommand.txt,tStatus.txt,"~",17
+    //minTemp
+    spstr strCommand.txt,tTmp.txt,"~",18
+    covx tTmp.txt,xTempMin1.val,0,0
+    //maxTemp
+    spstr strCommand.txt,tTmp.txt,"~",19
+    covx tTmp.txt,xTempMax1.val,0,0
+    //tempStep
+    spstr strCommand.txt,tTmp.txt,"~",20
+    covx tTmp.txt,xTempStep1.val,0,0
+    // disable all buttons
+    vis bt0,0
+    vis bt1,0
+    vis bt2,0
+    vis bt3,0
+    vis bt4,0
+    vis bt5,0
+    vis bt6,0
+    vis bt7,0
+    //bt0
+    spstr strCommand.txt,bt0.txt,"~",21
+    if (bt0.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",22
+      covx tTmp.txt,bt0.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",23
+      covx tTmp.txt,bt0.val,0,0
+      // save action
+      spstr strCommand.txt,va0.txt,"~",24
+      //enable
+      vis bt0,1
+    }
+    //bt1
+    spstr strCommand.txt,bt1.txt,"~",25
+    if (bt1.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",26
+      covx tTmp.txt,bt1.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",27
+      covx tTmp.txt,bt1.val,0,0
+      // save action
+      spstr strCommand.txt,va1.txt,"~",28
+      //enable
+      vis bt1,1
+    }
+    //bt2
+    spstr strCommand.txt,bt2.txt,"~",29
+    if (bt2.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",30
+      covx tTmp.txt,bt2.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",31
+      covx tTmp.txt,bt2.val,0,0
+      // save action
+      spstr strCommand.txt,va2.txt,"~",32
+      //enable
+      vis bt2,1
+    }
+    //bt3
+    spstr strCommand.txt,bt3.txt,"~",33
+    if (bt3.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",34
+      covx tTmp.txt,bt3.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",35
+      covx tTmp.txt,bt3.val,0,0
+      // save action
+      spstr strCommand.txt,va3.txt,"~",36
+      //enable
+      vis bt3,1
+    }
+    //bt4
+    spstr strCommand.txt,bt4.txt,"~",37
+    if (bt4.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",38
+      covx tTmp.txt,bt4.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",39
+      covx tTmp.txt,bt4.val,0,0
+      // save action
+      spstr strCommand.txt,va4.txt,"~",40
+      //enable
+      vis bt4,1
+    }
+    //bt5
+    spstr strCommand.txt,bt5.txt,"~",41
+    if (bt5.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",42
+      covx tTmp.txt,bt5.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",43
+      covx tTmp.txt,bt5.val,0,0
+      // save action
+      spstr strCommand.txt,va5.txt,"~",44
+      //enable
+      vis bt5,1
+    }
+    //bt6
+    spstr strCommand.txt,bt6.txt,"~",45
+    if (bt6.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",46
+      covx tTmp.txt,bt6.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",47
+      covx tTmp.txt,bt6.val,0,0
+      // save action
+      spstr strCommand.txt,va6.txt,"~",48
+      //enable
+      vis bt6,1
+    }
+    //bt7
+    spstr strCommand.txt,bt7.txt,"~",49
+    if (bt7.txt != "") {
+      // set text color on active state
+      spstr strCommand.txt,tTmp.txt,"~",50
+      covx tTmp.txt,bt7.pco2,0,0
+      // set state
+      spstr strCommand.txt,tTmp.txt,"~",51
+      covx tTmp.txt,bt7.val,0,0
+      // save action
+      spstr strCommand.txt,va7.txt,"~",52
+      //enable
+      vis bt7,1
+    }
+    //Text tCurTempLbl
+    spstr strCommand.txt,tCurTempLbl.txt,"~",53
+    //Text tStateLbl
+    spstr strCommand.txt,tStateLbl.txt,"~",54
+    //Text tALbl
+    //spstr strCommand.txt,tALbl.txt,"~",55
+    //Text tCF
+    spstr strCommand.txt,tCF.txt,"~",56
+    tCF1.txt = tCF.txt
+    tCF2.txt = tCF.txt
+    //Second Temperature
+    spstr strCommand.txt,tTmp.txt,"~",57
+    if (tTmp.txt != "") {
+      covx tTmp.txt,xTempDest2.val,0,0
+      vis btUp,0
+      vis xTempDest,0
+      vis btDown,0
+      vis tCF,0
+      vis btUp1,1
+      vis xTempDest1,1
+      vis btDown1,1
+      vis tCF1,1
+      vis bUp2,1
+      vis xTempDest2,1
+      vis bDown2,1
+      vis tCF2,1
+    }
+    //Show btDetail
+    spstr strCommand.txt,tTmp.txt,"~",58
+    if (tTmp.txt != "1") {
+      vis btDetail,1
+    } else {
+      vis btDetail,0
+    }
+  }
+
+on bt0.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va0.txt
+  sendCommand()
+
+on bt2.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va2.txt
+  sendCommand()
+
+on bt4.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va4.txt
+  sendCommand()
+
+on bt6.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va6.txt
+  sendCommand()
+
+on bt1.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va1.txt
+  sendCommand()
+
+on bt3.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va3.txt
+  sendCommand()
+
+on bt5.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va5.txt
+  sendCommand()
+
+on bt7.down:
+  tSend.txt = "event,buttonPress2," + entn.txt
+  tSend.txt += ",hvac_action," + va7.txt
+  sendCommand()
+
+on btUp1.down:
+  if (xTempDest1.val < xTempMax1.val) {
+    xTempDest1.val = xTempDest1.val + xTempStep1.val
+  }
+  tmSendHighLow.en = 1
+
+on btDown1.down:
+  if (xTempDest1.val > xTempMin1.val) {
+    xTempDest1.val = xTempDest1.val - xTempStep1.val
+  }
+  tmSendHighLow.en = 1
+
+on bUp2.down:
+  if (xTempDest2.val < xTempMax1.val) {
+    xTempDest2.val = xTempDest2.val + xTempStep1.val
+  }
+  tmSendHighLow.en = 1
+
+on bDown2.down:
+  if (xTempDest2.val > xTempMin1.val) {
+    xTempDest2.val = xTempDest2.val - xTempStep1.val
+  }
+  tmSendHighLow.en = 1
+
+on btUp.down:
+  if (xTempDest.val < xTempMax1.val) {
+    xTempDest.val = xTempDest.val + xTempStep1.val
+  }
+  tmSendTemp.en = 1
+
+on btDown.down:
+  if (xTempDest.val > xTempMin1.val) {
+    xTempDest.val = xTempDest.val - xTempStep1.val
+  }
+  tmSendTemp.en = 1
+
+on btDetail.down:
+  pageIcons.tTmp1.txt = tHeading.txt
+  pageIcons.tTmp2.txt = entn.txt
+  page popupThermo
+
+on tmSendTemp.timer:
+  // event,buttonPress2,entn,tempUpd,X
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "tempUpd,"
+  //convert temperature
+  covx xTempDest.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+  tmSendTemp.en = 0
+
+on tmSendHighLow.timer:
+  // event,buttonPress2,entn,tempUpd,X
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "tempUpdHighLow,"
+  //convert temperature
+  covx xTempDest1.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  tSend.txt += "|"
+  covx xTempDest2.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+  tmSendHighLow.en = 0

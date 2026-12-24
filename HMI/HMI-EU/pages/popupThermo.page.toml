@@ -84,15 +84,6 @@ txt = ""
 txt_maxl = 80
 
 [[component]]
-name = "mode"
-type = "variable"
-val = 1
-
-[[component]]
-name = "mode_temp"
-type = "variable"
-
-[[component]]
 name = "tmCooldown"
 type = "timer"
 tim = 100
@@ -181,7 +172,7 @@ name = "tSend"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 200
+txt_maxl = 135
 
 [[component]]
 name = "tTmp"
@@ -195,14 +186,14 @@ name = "tInstruction"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 20
+txt_maxl = 19
 
 [[component]]
 name = "tId"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 20
+txt_maxl = 15
 
 [[component]]
 name = "heading1"

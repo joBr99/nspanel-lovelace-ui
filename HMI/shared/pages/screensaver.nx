@@ -1,0 +1,175 @@
+include "../lib/screensaver.nx" strict
+
+on screensaver.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  startScreensaver()
+
+on screensaver.loadend:
+  showModelHint()
+
+function handleCommand():
+  if (tInstruction.txt == "weatherUpdate" && tNotifyHead.txt == "" && tNotifyText.txt == "") {
+    //tMainIcon
+    spstr strCommand.txt,tMainIcon.txt,"~",3
+    tMainIconAlt.txt = tMainIcon.txt
+    //tMainIcon Color
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,tMainIcon.pco,0,0
+    tMainIconAlt.pco = tMainIcon.pco
+    //tMainText
+    spstr strCommand.txt,tMainText.txt,"~",6
+    tMainTextAlt.txt = tMainText.txt
+    //tForecast1
+    spstr strCommand.txt,tForecast1.txt,"~",11
+    //tF1Icon
+    spstr strCommand.txt,tF1Icon.txt,"~",9
+    //tF1Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",10
+    covx tTmp.txt,tF1Icon.pco,0,0
+    //tForecast1Val
+    spstr strCommand.txt,tForecast1Val.txt,"~",12
+    //tForecast2
+    spstr strCommand.txt,tForecast2.txt,"~",17
+    //tF2Icon
+    spstr strCommand.txt,tF2Icon.txt,"~",15
+    //tF2Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",16
+    covx tTmp.txt,tF2Icon.pco,0,0
+    //tForecast2Val
+    spstr strCommand.txt,tForecast2Val.txt,"~",18
+    //tForecast3
+    spstr strCommand.txt,tForecast3.txt,"~",23
+    //tF3Icon
+    spstr strCommand.txt,tF3Icon.txt,"~",21
+    //tF3Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",22
+    covx tTmp.txt,tF3Icon.pco,0,0
+    //tForecast3Val
+    spstr strCommand.txt,tForecast3Val.txt,"~",24
+    //tForecast4
+    spstr strCommand.txt,tForecast4.txt,"~",29
+    //tF4Icon
+    spstr strCommand.txt,tF4Icon.txt,"~",27
+    //tF4Icon Color
+    spstr strCommand.txt,tTmp.txt,"~",28
+    covx tTmp.txt,tF4Icon.pco,0,0
+    //tForecast4Val
+    spstr strCommand.txt,tForecast4Val.txt,"~",30
+    //alternative layout
+    //tMainTextAlt2
+    spstr strCommand.txt,tMainTextAlt2.txt,"~",36
+    //tMainIconAlt2
+    spstr strCommand.txt,tMainIconAlt2.txt,"~",33
+    //tMainIconAlt2 Color
+    spstr strCommand.txt,tTmp.txt,"~",34
+    covx tTmp.txt,tMainIconAlt2.pco,0,0
+    if (tMainTextAlt2.txt != "") {
+      //value for tMRIcon, activate alternative layout
+      vis tMainIcon,0
+      vis tMainText,0
+      vis tMainTextAlt,1
+      vis tMainIconAlt,1
+      vis tMainTextAlt2,1
+      vis tMainIconAlt2,1
+      if (p0.w != 320) {
+        vis tForecast1,0
+        vis tF1Icon,0
+        vis tForecast1Val,0
+        //move forecast values to the right
+        tForecast4.txt = tForecast3.txt
+        tForecast3.txt = tForecast2.txt
+        tForecast2.txt = tForecast1.txt
+        tForecast4Val.txt = tForecast3Val.txt
+        tForecast3Val.txt = tForecast2Val.txt
+        tForecast2Val.txt = tForecast1Val.txt
+        tF4Icon.txt = tF3Icon.txt
+        tF3Icon.txt = tF2Icon.txt
+        tF2Icon.txt = tF1Icon.txt
+        tF4Icon.pco = tF3Icon.pco
+        tF3Icon.pco = tF2Icon.pco
+        tF2Icon.pco = tF1Icon.pco
+      }
+    } else {
+      vis tMainIcon,1
+      vis tMainIconAlt,0
+      vis tMainText,1
+      vis tMainTextAlt,0
+      vis tMainTextAlt2,0
+      vis tMainIconAlt2,0
+      if (p0.w != 320) {
+        vis tForecast1,1
+        vis tF1Icon,1
+        vis tForecast1Val,1
+      }
+    }
+  }
+  if (tInstruction.txt == "color" && tNotifyHead.txt == "" && tNotifyText.txt == "") {
+    spstr strCommand.txt,tTmp.txt,"~",1
+    covx tTmp.txt,tTime.bco,0,0
+    if (tTime.bco != screensaver.bco) {
+      screensaver.bco = tTime.bco
+      tAMPM.bco = tTime.bco
+      tDate.bco = tTime.bco
+      tMainIcon.bco = tTime.bco
+      tMainText.bco = tTime.bco
+      tMainIconAlt.bco = tTime.bco
+      tMainTextAlt.bco = tTime.bco
+      tMainTextAlt2.bco = tTime.bco
+      tMainIconAlt2.bco = tTime.bco
+      tIcon1.bco = tTime.bco
+      tIcon2.bco = tTime.bco
+      tForecast1.bco = tTime.bco
+      tForecast1Val.bco = tTime.bco
+      tF1Icon.bco = tTime.bco
+      tForecast2.bco = tTime.bco
+      tForecast2Val.bco = tTime.bco
+      tF2Icon.bco = tTime.bco
+      tForecast3.bco = tTime.bco
+      tForecast3Val.bco = tTime.bco
+      tF3Icon.bco = tTime.bco
+      tForecast4.bco = tTime.bco
+      tForecast4Val.bco = tTime.bco
+      tF4Icon.bco = tTime.bco
+      tTimeAdd.bco = tTime.bco
+    }
+    spstr strCommand.txt,tTmp.txt,"~",2
+    covx tTmp.txt,tTime.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,tAMPM.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",4
+    covx tTmp.txt,tDate.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",5
+    covx tTmp.txt,tMainText.pco,0,0
+    tMainTextAlt.pco = tMainText.pco
+    spstr strCommand.txt,tTmp.txt,"~",6
+    covx tTmp.txt,tForecast1.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",7
+    covx tTmp.txt,tForecast2.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",8
+    covx tTmp.txt,tForecast3.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",9
+    covx tTmp.txt,tForecast4.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",10
+    covx tTmp.txt,tForecast1Val.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",11
+    covx tTmp.txt,tForecast2Val.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",12
+    covx tTmp.txt,tForecast3Val.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",13
+    covx tTmp.txt,tForecast4Val.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",14
+    covx tTmp.txt,t10.bco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",15
+    covx tTmp.txt,tMainTextAlt2.pco,0,0
+    spstr strCommand.txt,tTmp.txt,"~",16
+    covx tTmp.txt,tTimeAdd.pco,0,0
+    if (tMainTextAlt2.txt != "" && p0.w != 320) {
+      tForecast4Val.pco = tForecast3Val.pco
+      tForecast3Val.pco = tForecast2Val.pco
+      tForecast2Val.pco = tForecast1Val.pco
+      tForecast4.pco = tForecast3.pco
+      tForecast3.pco = tForecast2.pco
+      tForecast2.pco = tForecast1.pco
+    }
+  }

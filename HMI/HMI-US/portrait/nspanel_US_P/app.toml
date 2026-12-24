@@ -1,6 +1,6 @@
 format = 1
 name = "nspanel_US_P"
-language = "nextion_do_not_change_manually"  # use `nxwright language <source-folder> nxlang` to change
+language = "nxlang_do_not_change_manually"
 screen = "NX4832F035"
 rotation = 180
 encoding = "utf-8"
@@ -49,20 +49,20 @@ pictures = [
     "picture-0015",
     "picture-0016",
     "picture-0017",
-    "picture-0018",
-    "picture-0019",
+    "power-line",
+    "power-line-dark",
     "picture-0020",
     "picture-0021",
     "picture-0022",
     "picture-0023",
 ]
 fonts = [
-    "noto-sans-24-sp3",
+    "noto-sans-24",
     "NotoSans-Regular",
-    "noto-sans-32-sp3",
+    "noto-sans-32",
     "font-03",
     "NotoSans-Bold",
     "NotoSand-Bold-TxtOnly-128",
-    "NotoSansWertiMono",
+    "NotoSansMono-Vertical",
     "corners1",
 ]

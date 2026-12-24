@@ -84,38 +84,11 @@ txt = ""
 txt_maxl = 80
 
 [[component]]
-name = "mode"
-type = "variable"
-val = 1
-
-[[component]]
-name = "mode_temp"
-type = "variable"
-
-[[component]]
-name = "vaModePos"
-type = "variable"
-
-[[component]]
-name = "vaModeList"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 900
-
-[[component]]
-name = "vaModeCur"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 40
-
-[[component]]
 name = "tSend"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 200
+txt_maxl = 139
 
 [[component]]
 name = "tTmp"
@@ -133,13 +106,6 @@ txt_maxl = 20
 
 [[component]]
 name = "tId"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 20
-
-[[component]]
-name = "vaType"
 type = "variable"
 sta = 1
 txt = ""

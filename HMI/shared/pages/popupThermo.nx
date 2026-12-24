@@ -1,0 +1,272 @@
+include "../lib/popup.nx" strict
+include "../lib/mode_list.nx" strict
+const PAGE = "popupThermo"
+
+on popupThermo.load:
+  dim = dimValueNormal
+  //get entitiy name
+  tEntity.txt = pageIcons.tTmp1.txt
+  //get entity id
+  entn.txt = pageIcons.tTmp2.txt
+  tIcon1.txt = pageIcons.tTmp3.txt
+  vis p0,0
+  vis tSend,0
+  vis tTmp,0
+  vis tInstruction,0
+  vis tId,0
+  vis bModeNext,0
+  vis cModeNext,0
+  vis dModeNext,0
+  //page open event
+  // event,pageOpenDetail,typeOfPage,tEntityName
+  tSend.txt = "event,pageOpenDetail,popupThermo," + entn.txt
+  sendCommand()
+  popupThermo.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 42; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+    if (b[sys0].type == 53 && defaultBcoColor == 0) {
+      b[sys0].pic = @pic(picture-0010)
+      b[sys0].pic2 = @pic(picture-0011)
+    }
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpdateDetail" && entn.txt == tTmp.txt) {
+    // change icon
+    spstr strCommand.txt,tIcon1.txt,"~",2
+    vis tIcon1,1
+    // change icon color
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,sys0,0,0
+    tIcon1.pco = sys0
+    //mode 1 heading
+    spstr strCommand.txt,heading1.txt,"~",4
+    //mode 1 type
+    spstr strCommand.txt,vaType.txt,"~",5
+    //current mode
+    spstr strCommand.txt,vaModeCur.txt,"~",6
+    //mode list
+    spstr strCommand.txt,vaModeList.txt,"~",7
+    if (vaModeList.txt == "") {
+      vis bMode1,0
+      vis bMode2,0
+      vis bMode3,0
+      vis bModeNext,0
+    }
+    if (bMode1.txt == "") {
+      click bModeNext,1
+      click bModeNext,0
+    }
+    bMode1.pco = defaultFontColor
+    bMode2.pco = defaultFontColor
+    bMode3.pco = defaultFontColor
+    if (bMode1.txt == vaModeCur.txt) {
+      bMode1.pco = 1374
+    }
+    if (bMode2.txt == vaModeCur.txt) {
+      bMode2.pco = 1374
+    }
+    if (bMode3.txt == vaModeCur.txt) {
+      bMode3.pco = 1374
+    }
+    //mode 2 heading
+    spstr strCommand.txt,heading2.txt,"~",8
+    //mode 2 type
+    spstr strCommand.txt,vaType2.txt,"~",9
+    //current mode
+    spstr strCommand.txt,vaModeCur2.txt,"~",10
+    //mode list
+    spstr strCommand.txt,vaModeList2.txt,"~",11
+    if (vaModeList2.txt == "") {
+      vis cMode1,0
+      vis cMode2,0
+      vis cMode3,0
+      vis cModeNext,0
+    }
+    if (cMode1.txt == "") {
+      click cModeNext,1
+      click cModeNext,0
+    }
+    cMode1.pco = defaultFontColor
+    cMode2.pco = defaultFontColor
+    cMode3.pco = defaultFontColor
+    if (cMode1.txt == vaModeCur2.txt) {
+      cMode1.pco = 1374
+    }
+    if (cMode2.txt == vaModeCur2.txt) {
+      cMode2.pco = 1374
+    }
+    if (cMode3.txt == vaModeCur2.txt) {
+      cMode3.pco = 1374
+    }
+    //mode 3 heading
+    spstr strCommand.txt,heading3.txt,"~",12
+    //mode 3 type
+    spstr strCommand.txt,vaType3.txt,"~",13
+    //current mode
+    spstr strCommand.txt,vaModeCur3.txt,"~",14
+    //mode list
+    spstr strCommand.txt,vaModeList3.txt,"~",15
+    if (vaModeList3.txt == "") {
+      vis dMode1,0
+      vis dMode2,0
+      vis dMode3,0
+      vis dModeNext,0
+    }
+    if (dMode1.txt == "") {
+      click dModeNext,1
+      click dModeNext,0
+    }
+    dMode1.pco = defaultFontColor
+    dMode2.pco = defaultFontColor
+    dMode3.pco = defaultFontColor
+    if (dMode1.txt == vaModeCur3.txt) {
+      dMode1.pco = 1374
+    }
+    if (dMode2.txt == vaModeCur3.txt) {
+      dMode2.pco = 1374
+    }
+    if (dMode3.txt == vaModeCur3.txt) {
+      dMode3.pco = 1374
+    }
+  }
+
+on tmCooldown.timer:
+  tmCooldown.en = 0
+
+on bMode1.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos.val - 3
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType.txt + "," + tTmp.txt
+  sendCommand()
+
+on bMode3.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos.val - 1
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType.txt + "," + tTmp.txt
+  sendCommand()
+
+on bMode2.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos.val - 2
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType.txt + "," + tTmp.txt
+  sendCommand()
+
+on cModeNext.down:
+  spstr vaModeList2.txt,tTmp.txt,"?",vaModePos2.val
+  if (tTmp.txt == "") {
+    vaModePos2.val = 0
+    spstr vaModeList2.txt,cMode1.txt,"?",vaModePos2.val
+    spstr vaModeList2.txt,cMode2.txt,"?",vaModePos2.val+1
+    spstr vaModeList2.txt,cMode3.txt,"?",vaModePos2.val+2
+  }
+  spstr vaModeList2.txt,cMode1.txt,"?",vaModePos2.val
+  spstr vaModeList2.txt,cMode2.txt,"?",vaModePos2.val+1
+  spstr vaModeList2.txt,cMode3.txt,"?",vaModePos2.val+2
+  vaModePos2.val += 3
+  spstr vaModeList2.txt,tTmp.txt,"?",3
+  if (tTmp.txt == "") {
+    vis cModeNext,0
+  } else {
+    vis cModeNext,1
+  }
+  cMode1.pco = defaultFontColor
+  cMode2.pco = defaultFontColor
+  cMode3.pco = defaultFontColor
+  if (cMode1.txt == vaModeCur2.txt) {
+    cMode1.pco = 1374
+  }
+  if (cMode2.txt == vaModeCur2.txt) {
+    cMode2.pco = 1374
+  }
+  if (cMode3.txt == vaModeCur2.txt) {
+    cMode3.pco = 1374
+  }
+
+on cMode3.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos2.val - 1
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType2.txt + "," + tTmp.txt
+  sendCommand()
+
+on cMode2.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos2.val - 2
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType2.txt + "," + tTmp.txt
+  sendCommand()
+
+on cMode1.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos2.val - 3
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType2.txt + "," + tTmp.txt
+  sendCommand()
+
+on dModeNext.down:
+  spstr vaModeList3.txt,tTmp.txt,"?",vaModePos3.val
+  if (tTmp.txt == "") {
+    vaModePos3.val = 0
+    spstr vaModeList3.txt,dMode1.txt,"?",vaModePos3.val
+    spstr vaModeList3.txt,dMode2.txt,"?",vaModePos3.val+1
+    spstr vaModeList3.txt,dMode3.txt,"?",vaModePos3.val+2
+  }
+  spstr vaModeList3.txt,dMode1.txt,"?",vaModePos3.val
+  spstr vaModeList3.txt,dMode2.txt,"?",vaModePos3.val+1
+  spstr vaModeList3.txt,dMode3.txt,"?",vaModePos3.val+2
+  vaModePos3.val += 3
+  spstr vaModeList3.txt,tTmp.txt,"?",3
+  if (tTmp.txt == "") {
+    vis dModeNext,0
+  } else {
+    vis dModeNext,1
+  }
+  dMode1.pco = defaultFontColor
+  dMode2.pco = defaultFontColor
+  dMode3.pco = defaultFontColor
+  if (dMode1.txt == vaModeCur3.txt) {
+    dMode1.pco = 1374
+  }
+  if (dMode2.txt == vaModeCur3.txt) {
+    dMode2.pco = 1374
+  }
+  if (dMode3.txt == vaModeCur3.txt) {
+    dMode3.pco = 1374
+  }
+
+on dMode3.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos3.val - 1
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType3.txt + "," + tTmp.txt
+  sendCommand()
+
+on dMode2.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos3.val - 2
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType3.txt + "," + tTmp.txt
+  sendCommand()
+
+on dMode1.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  sys2 = vaModePos3.val - 3
+  covx sys2,tTmp.txt,0,0
+  tSend.txt += "mode-" + vaType3.txt + "," + tTmp.txt
+  sendCommand()

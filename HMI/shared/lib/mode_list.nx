@@ -1,0 +1,32 @@
+// The mode buttons bMode1 to bMode3, which show three modes of vaModeList at a time.
+
+on bModeNext.down:
+  spstr vaModeList.txt,tTmp.txt,"?",vaModePos.val
+  if (tTmp.txt == "") {
+    vaModePos.val = 0
+    spstr vaModeList.txt,bMode1.txt,"?",vaModePos.val
+    spstr vaModeList.txt,bMode2.txt,"?",vaModePos.val+1
+    spstr vaModeList.txt,bMode3.txt,"?",vaModePos.val+2
+  }
+  spstr vaModeList.txt,bMode1.txt,"?",vaModePos.val
+  spstr vaModeList.txt,bMode2.txt,"?",vaModePos.val+1
+  spstr vaModeList.txt,bMode3.txt,"?",vaModePos.val+2
+  vaModePos.val += 3
+  spstr vaModeList.txt,tTmp.txt,"?",3
+  if (tTmp.txt == "") {
+    vis bModeNext,0
+  } else {
+    vis bModeNext,1
+  }
+  bMode1.pco = defaultFontColor
+  bMode2.pco = defaultFontColor
+  bMode3.pco = defaultFontColor
+  if (bMode1.txt == vaModeCur.txt) {
+    bMode1.pco = 1374
+  }
+  if (bMode2.txt == vaModeCur.txt) {
+    bMode2.pco = 1374
+  }
+  if (bMode3.txt == vaModeCur.txt) {
+    bMode3.pco = 1374
+  }

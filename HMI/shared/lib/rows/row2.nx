@@ -1,0 +1,204 @@
+// Entity 2 of cardEntities.
+
+function updateRow2():
+  // get Type
+  spstr strCommand.txt,type2.txt,"~",20
+  // get internal name
+  spstr strCommand.txt,entn2.txt,"~",21
+  if (type2.txt == "delete" || type2.txt == "") {
+    vis bUp2,0
+    vis bStop2,0
+    vis bDown2,0
+    vis btOnOff2,0
+    vis tEntity2,0
+    vis tIcon2,0
+    vis bText2,0
+    vis hSlider2,0
+    vis nNum2,0
+  } else {
+    // change icon
+    spstr strCommand.txt,tIcon2.txt,"~",22
+    vis tIcon2,1
+    // change icon color
+    spstr strCommand.txt,tTmp.txt,"~",23
+    covx tTmp.txt,sys0,0,0
+    tIcon2.pco = sys0
+    // set name
+    spstr strCommand.txt,tEntity2.txt,"~",24
+    vis tEntity2,1
+  }
+  if (type2.txt == "shutter") {
+    vis bUp2,1
+    vis bStop2,1
+    vis bDown2,1
+    vis btOnOff2,0
+    vis bText2,0
+    vis hSlider2,0
+    vis nNum2,0
+    // get Button State (optional Value)
+    spstr strCommand.txt,tId.txt,"~",25
+    // up button
+    spstr tId.txt,tTmp.txt,"|",3
+    if (tTmp.txt == "disable") {
+      bUp2.pco = 27501
+      spstr tId.txt,bUp2.txt,"|",0
+      tsw bUp2,0
+    } else if (tTmp.txt == "enable") {
+      bUp2.pco = 65535
+      spstr tId.txt,bUp2.txt,"|",0
+      tsw bUp2,1
+    }
+    // stop button
+    spstr tId.txt,tTmp.txt,"|",4
+    if (tTmp.txt == "disable") {
+      bStop2.pco = 27501
+      spstr tId.txt,bStop2.txt,"|",1
+      tsw bStop2,0
+    } else if (tTmp.txt == "enable") {
+      bStop2.pco = 65535
+      spstr tId.txt,bStop2.txt,"|",1
+      tsw bStop2,1
+    }
+    // down button
+    spstr tId.txt,tTmp.txt,"|",5
+    if (tTmp.txt == "disable") {
+      bDown2.pco = 27501
+      spstr tId.txt,bDown2.txt,"|",2
+      tsw bDown2,0
+    } else if (tTmp.txt == "enable") {
+      bDown2.pco = 65535
+      spstr tId.txt,bDown2.txt,"|",2
+      tsw bDown2,1
+    }
+  }
+  if (type2.txt == "light" || type2.txt == "switch" || type2.txt == "fan") {
+    vis bUp2,0
+    vis bStop2,0
+    vis bDown2,0
+    vis btOnOff2,1
+    vis bText2,0
+    vis hSlider2,0
+    vis nNum2,0
+    // get Button State (optional Value)
+    spstr strCommand.txt,tTmp.txt,"~",25
+    covx tTmp.txt,sys0,0,0
+    btOnOff2.val = sys0
+  }
+  if (type2.txt == "text" || type2.txt == "timer") {
+    vis bUp2,0
+    vis bStop2,0
+    vis bDown2,0
+    vis btOnOff2,0
+    vis bText2,1
+    tsw bText2,0
+    vis hSlider2,0
+    vis nNum2,0
+    bText2.pco = 65535
+    bText2.pco2 = 65535
+    // get Text (optional Value)
+    spstr strCommand.txt,bText2.txt,"~",25
+  }
+  if (type2.txt == "button" || type2.txt == "input_sel") {
+    vis bUp2,0
+    vis bStop2,0
+    vis bDown2,0
+    vis btOnOff2,0
+    vis bText2,1
+    tsw bText2,1
+    vis hSlider2,0
+    vis nNum2,0
+    bText2.pco = 1374
+    bText2.pco2 = 1374
+    // get Text (optional Value)
+    spstr strCommand.txt,bText2.txt,"~",25
+  }
+  if (type2.txt == "number") {
+    vis bUp2,0
+    vis bStop2,0
+    vis bDown2,0
+    vis btOnOff2,0
+    vis bText2,0
+    tsw bText2,0
+    vis hSlider2,1
+    vis nNum2,1
+    // get config (optional Value) (use bText as variable)
+    spstr strCommand.txt,bText2.txt,"~",25
+    //first value is current value
+    spstr bText2.txt,tTmp.txt,"|",0
+    covx tTmp.txt,sys0,0,0
+    hSlider2.val = sys0
+    nNum2.val = sys0
+    //second value is min value
+    spstr bText2.txt,tTmp.txt,"|",1
+    covx tTmp.txt,sys0,0,0
+    hSlider2.minval = sys0
+    //third value is max value
+    spstr bText2.txt,tTmp.txt,"|",2
+    covx tTmp.txt,sys0,0,0
+    hSlider2.maxval = sys0
+  }
+
+function hideRow2():
+  vis btOnOff2,0
+  vis bUp2,0
+  vis bStop2,0
+  vis bDown2,0
+  vis tIcon2,0
+  vis tEntity2,0
+  vis bText2,0
+  vis hSlider2,0
+  vis nNum2,0
+
+on bDown2.down:
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",down"
+  sendCommand()
+
+on bUp2.down:
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",up"
+  sendCommand()
+
+on bStop2.down:
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",stop"
+  sendCommand()
+
+on btOnOff2.down:
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",OnOff,"
+  covx btOnOff2.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on bText2.down:
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",button"
+  sendCommand()
+
+on m1.down:
+  pageIcons.tTmp1.txt = tEntity2.txt
+  pageIcons.tTmp2.txt = entn2.txt
+  pageIcons.tTmp3.txt = tIcon2.txt
+  if (type2.txt == "shutter") {
+    //popupShutter.tHeading.txt=tEntity2.txt
+    page popupShutter
+  }
+  if (type2.txt == "light") {
+    if (featNewSliders == 1) {
+      page popupLightNew
+    } else {
+      page popupLight
+    }
+  }
+  if (type2.txt == "fan") {
+    page popupFan
+  }
+  if (type2.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type2.txt == "timer") {
+    page popupTimer
+  }
+
+on hSlider2.up:
+  nNum2.val = hSlider2.val
+  tSend.txt = "event,buttonPress2," + entn2.txt + ",number-set,"
+  covx nNum2.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()

@@ -1,0 +1,251 @@
+include "../lib/card.nx" strict
+const PAGE = "cardAlarm"
+
+on cardAlarm.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  dim = dimValueNormal
+  vis p0,0
+  vis tSend,0
+  vis tInstruction,0
+  vis tTmp,0
+  vis tId,0
+  vis arm1,0
+  vis arm2,0
+  vis arm3,0
+  vis arm4,0
+  vis b0,0
+  vis b1,0
+  vis b2,0
+  vis b3,0
+  vis b4,0
+  vis b5,0
+  vis b6,0
+  vis b7,0
+  vis b8,0
+  vis b9,0
+  vis b10,0
+  vis b11,0
+  vis tCode,0
+  vis bPrev,0
+  vis bNext,0
+  cardAlarm.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 43; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      //b[sys0].pco=defaultFontColor
+    }
+  }
+  if (defaultBcoColor == 0) {
+    tCode.bco = 6371
+    tCode.pco = 40179
+  }
+  if (defaultBcoColor == 6371) {
+    tCode.bco = 10565
+    tCode.pco = 40179
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpd") {
+    if (tHeading.txt == "unknown") {
+      tHeading.txt = ""
+    }
+    if (tHeading.txt != "") {
+      vis tHeading,1
+    } else {
+      vis tHeading,0
+    }
+    //entn
+    spstr strCommand.txt,entn.txt,"~",14
+    //text arm1
+    spstr strCommand.txt,arm1.txt,"~",15
+    if (arm1.txt != "") {
+      vis arm1,1
+    }
+    //id arm1
+    spstr strCommand.txt,va1.txt,"~",16
+    //text arm2
+    spstr strCommand.txt,arm2.txt,"~",17
+    if (arm2.txt != "") {
+      vis arm2,1
+    }
+    //id arm2
+    spstr strCommand.txt,va2.txt,"~",18
+    //text arm3
+    spstr strCommand.txt,arm3.txt,"~",19
+    if (arm3.txt != "") {
+      vis arm3,1
+    }
+    //id arm3
+    spstr strCommand.txt,va3.txt,"~",20
+    //text arm4
+    spstr strCommand.txt,arm4.txt,"~",21
+    if (arm4.txt != "") {
+      vis arm4,1
+    }
+    //id arm4
+    spstr strCommand.txt,va4.txt,"~",22
+    //icon
+    spstr strCommand.txt,tIcon.txt,"~",23
+    //icon color
+    spstr strCommand.txt,tTmp.txt,"~",24
+    covx tTmp.txt,sys0,0,0
+    tIcon.pco = sys0
+    //numpad status
+    spstr strCommand.txt,tTmp.txt,"~",25
+    if (tTmp.txt != "disable") {
+      vis b0,1
+      vis b1,1
+      vis b2,1
+      vis b3,1
+      vis b4,1
+      vis b5,1
+      vis b6,1
+      vis b7,1
+      vis b8,1
+      vis b9,1
+      vis b10,1
+      vis b11,1
+      if (tHeading.txt != "") {
+        vis tCode,0
+      } else {
+        vis tCode,1
+      }
+    } else {
+      vis b0,0
+      vis b1,0
+      vis b2,0
+      vis b3,0
+      vis b4,0
+      vis b5,0
+      vis b6,0
+      vis b7,0
+      vis b8,0
+      vis b9,0
+      vis b10,0
+      vis b11,0
+      vis tCode,0
+    }
+    //flashing status
+    spstr strCommand.txt,tTmp.txt,"~",26
+    if (tTmp.txt == "enable") {
+      tmFlash.en = 1
+    } else {
+      tmFlash.en = 0
+    }
+    // extra button
+    spstr strCommand.txt,b9.txt,"~",27
+    if (b9.txt != "") {
+      vis b9,1
+      spstr strCommand.txt,tTmp.txt,"~",28
+      covx tTmp.txt,b9.pco,0,0
+      spstr strCommand.txt,vaAddBtn.txt,"~",29
+    }
+  }
+
+on b0.down:
+  tCode.txt = tCode.txt + "1"
+  showCode()
+
+on b1.down:
+  tCode.txt = tCode.txt + "2"
+  showCode()
+
+on b2.down:
+  tCode.txt = tCode.txt + "3"
+  showCode()
+
+on b3.down:
+  tCode.txt = tCode.txt + "4"
+  showCode()
+
+on b4.down:
+  tCode.txt = tCode.txt + "5"
+  showCode()
+
+on b5.down:
+  tCode.txt = tCode.txt + "6"
+  showCode()
+
+on b6.down:
+  tCode.txt = tCode.txt + "7"
+  showCode()
+
+on b7.down:
+  tCode.txt = tCode.txt + "8"
+  showCode()
+
+on b8.down:
+  tCode.txt = tCode.txt + "9"
+  showCode()
+
+on b9.down:
+  // event,buttonPress2,entn,arm1,tCode
+  tSend.txt = "event,buttonPress2,"
+  if (vaAddBtn.txt != "") {
+    tSend.txt += vaAddBtn.txt + ",button"
+  } else {
+    tSend.txt += entn.txt + ",opnSensorNotify"
+  }
+  sendCommand()
+  tCode.txt = ""
+
+on b10.down:
+  tCode.txt = tCode.txt + "0"
+  showCode()
+
+on arm1.down:
+  // event,buttonPress2,entn,arm1,tCode
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += va1.txt + ","
+  tSend.txt += tCode.txt
+  sendCommand()
+  tCode.txt = ""
+
+on arm3.down:
+  // event,buttonPress2,entn,arm1,tCode
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += va3.txt + ","
+  tSend.txt += tCode.txt
+  sendCommand()
+  tCode.txt = ""
+
+on arm2.down:
+  // event,buttonPress2,entn,arm1,tCode
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += va2.txt + ","
+  tSend.txt += tCode.txt
+  sendCommand()
+  tCode.txt = ""
+
+on arm4.down:
+  // event,buttonPress2,entn,arm1,tCode
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += va4.txt + ","
+  tSend.txt += tCode.txt
+  sendCommand()
+  tCode.txt = ""
+
+on tmFlash.timer:
+  if (tIcon.isbr == 1) {
+    tIcon.isbr = 0
+    vis tIcon,0
+  } else {
+    tIcon.isbr = 1
+    vis tIcon,1
+  }
+
+on b11.down:
+  tCode.txt = ""
+  showCode()
+
+// Shows the entered code, where a landscape panel has the heading.
+function showCode():
+  vis tCode,1
+  if (p0.w != 320) {
+    vis tHeading,0
+  }

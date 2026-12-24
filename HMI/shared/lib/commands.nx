@@ -1,0 +1,77 @@
+// The commands that pages have in common.
+
+// time, date, and dimmode store their values for all pages. A page sets dim
+// itself, as a screensaver uses another brightness.
+function handleSettings():
+  if (tInstruction.txt == "time") {
+    spstr strCommand.txt,pageIcons.vaTime.txt,"~",1
+  }
+  if (tInstruction.txt == "date") {
+    spstr strCommand.txt,pageIcons.vaDate.txt,"~",1
+  }
+  if (tInstruction.txt == "dimmode") {
+    // dimmode~dimValue~dimValueNormal~backgroundColor~fontColor~newSliders
+    spstr strCommand.txt,tTmp.txt,"~",1
+    covx tTmp.txt,dimValue,0,0
+    spstr strCommand.txt,tTmp.txt,"~",2
+    covx tTmp.txt,dimValueNormal,0,0
+    spstr strCommand.txt,tTmp.txt,"~",3
+    if (tTmp.txt != "") {
+      covx tTmp.txt,defaultBcoColor,0,0
+    }
+    spstr strCommand.txt,tTmp.txt,"~",4
+    if (tTmp.txt != "") {
+      covx tTmp.txt,defaultFontColor,0,0
+    }
+  }
+
+// timeout: the seconds until the panel sleeps.
+function handleTimeout():
+  if (tInstruction.txt == "timeout") {
+    spstr strCommand.txt,tTmp.txt,"~",1
+    covx tTmp.txt,sleepTimeout,0,0
+  }
+
+// pageType~page[~entity name~entity id~icon]: opens a page.
+function openPage():
+  spstr strCommand.txt,tId.txt,"~",1
+  spstr strCommand.txt,tTmp.txt,"~",2
+  spstr strCommand.txt,pageIcons.tTmp2.txt,"~",3
+  spstr strCommand.txt,pageIcons.tTmp3.txt,"~",4
+  if (tId.txt == "pageStartup") {
+    page pageStartup
+  } else if (tId.txt == "screensaver") {
+    page screensaver
+  } else if (tId.txt == "screensaver2") {
+    page screensaver2
+  } else if (tId.txt == "screensaver3") {
+    page screensaver3
+  } else if (tId.txt == "cardEntities") {
+    page cardEntities
+  } else if (tId.txt == "cardGrid") {
+    page cardGrid
+  } else if (tId.txt == "cardGrid2") {
+    page cardGrid2
+  } else if (tId.txt == "cardThermo") {
+    page cardThermo
+  } else if (tId.txt == "cardMedia") {
+    page cardMedia
+  } else if (tId.txt == "cardAlarm") {
+    page cardAlarm
+  } else if (tId.txt == "cardQR") {
+    page cardQR
+  } else if (tId.txt == "cardPower") {
+    page cardPower
+  } else if (tId.txt == "cardChart") {
+    page cardChart
+  } else if (tId.txt == "cardLChart") {
+    page cardLChart
+  } else if (tId.txt == "popupLight") {
+    pageIcons.tTmp1.txt = tTmp.txt
+    page popupLight
+  } else if (tId.txt == "popupShutter") {
+    pageIcons.tTmp1.txt = tTmp.txt
+    page popupShutter
+  } else if (tId.txt == "popupNotify") {
+    page popupNotify
+  }

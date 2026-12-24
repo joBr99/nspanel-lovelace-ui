@@ -1,0 +1,54 @@
+// Entity 5 of the grid cards.
+
+function updateTile5():
+  // get Type
+  spstr strCommand.txt,type5.txt,"~",38
+  // get internal name
+  spstr strCommand.txt,entn5.txt,"~",39
+  if (type5.txt == "delete" || type5.txt == "") {
+    vis tEntity5,0
+    vis bEntity5,0
+  } else {
+    // change icon
+    spstr strCommand.txt,bEntity5.txt,"~",40
+    // way to get force font adjustment
+    strlen bEntity5.txt,sys0
+    //check 2nd last char for ¬
+    substr bEntity5.txt,tTmp.txt,sys0-2,1
+    if (tTmp.txt == "¬") {
+      substr bEntity5.txt,tTmp.txt,sys0-1,1
+      covx tTmp.txt,sys1,0,0
+      bEntity5.font = sys1
+      substr bEntity5.txt,bEntity5.txt,0,sys0-2
+    }
+    vis bEntity5,1
+    // change icon color
+    spstr strCommand.txt,tTmp.txt,"~",41
+    covx tTmp.txt,sys0,0,0
+    bEntity5.pco = sys0
+    // set name
+    spstr strCommand.txt,tEntity5.txt,"~",42
+    vis tEntity5,1
+  }
+
+on bEntity5.down:
+  tmLP.en = 1
+  tTmp.txt = type5.txt
+  pageIcons.tTmp1.txt = tEntity5.txt
+  pageIcons.tTmp2.txt = entn5.txt
+  pageIcons.tTmp3.txt = bEntity5.txt
+  //if(type5.txt=="shutter")
+  //{
+  //  page popupShutter
+  //}
+  if (type5.txt == "input_sel") {
+    page popupInSel
+  }
+  if (type5.txt == "timer") {
+    page popupTimer
+  }
+
+on bEntity5.up:
+  tmLP.en = 0
+  tSend.txt = "event,buttonPress2," + entn5.txt + ",button"
+  sendCommand()

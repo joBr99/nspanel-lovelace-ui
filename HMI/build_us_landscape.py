@@ -2,16 +2,18 @@
 """Builds the US landscape HMI from the EU one.
 
 Reads the nxwright source folder HMI-EU, and replaces the source folder
-HMI-US/landscape/nspanel_US_L. Everything is the same as in the EU version, but:
+HMI-US/landscape/nspanel_US_L. Both use the code in the folder shared. Everything is the same as in the EU version, but:
 
 - everything on a page is shifted to the right, to center it;
 - the panel reports the model us-l;
 - program.nx does not run lcd_dev;
 - the screensavers do not show the strip that asks to change the model to us-l/p.
 
-Do not edit the US landscape folder by hand: change HMI-EU, and run this script.
+Do not edit the US landscape folder by hand: change HMI-EU or shared, and run
+this script.
 """
 
+import os
 import re
 import shutil
 import sys
@@ -21,6 +23,7 @@ from pathlib import Path
 HMI = Path(__file__).resolve().parent
 SOURCE = HMI / "HMI-EU"
 TARGET = HMI / "HMI-US" / "landscape" / "nspanel_US_L"
+SHARED = HMI / "shared"
 
 NAME = "nspanel_US_L"
 SHIFT = 15
@@ -66,42 +69,47 @@ def shift_page(text, where):
 
 
 def remove_model_strip(text, where):
-    """Removes the component m0 of a screensaver: its page file, or its code."""
-    if where.endswith(".page.toml"):
-        pattern = r'(?m)^\[\[component\]\]\nname = "m0"\n(?:(?!\[).*\n?)*'
-    else:
-        text, clicks = re.subn(r"(?m)^( *)click m0,1$", r"\1//click m0,1", text)
-        pattern = r"(?m)^on m0\.down:\n(?:(?!on ).*\n?)*"
-        if not clicks:
-            sys.exit(f"{where}: expected click m0,1")
-    text, count = re.subn(pattern, "", text)
+    """Removes the component m0 of a screensaver, where the strip is drawn."""
+    text, count = re.subn(r'(?m)^\[\[component\]\]\nname = "m0"\n(?:(?!\[).*\n?)*', "", text)
     if count != 1:
         sys.exit(f"{where}: cannot remove m0")
     return text
 
 
+def check_fixed_x(text, where):
+    for number, line in enumerate(text.splitlines(), 1):
+        if FIXED_X.match(line):
+            sys.exit(f"{where}:{number}: a fixed x is not shifted, use a component's x: {line.strip()}")
+
+
 def main():
+    if not (SOURCE / "shared").is_dir():
+        sys.exit(f"{SOURCE / 'shared'} is not a link to a folder. On Windows, run "
+                 "git config core.symlinks true, and check the file out again.")
     files = {p.relative_to(SOURCE).as_posix(): p.read_bytes()
-             for p in sorted(SOURCE.rglob("*")) if p.is_file() and not p.name.startswith(".")}
+             for p in sorted(SOURCE.rglob("*"))
+             if p.is_file() and not p.name.startswith(".") and SOURCE / "shared" not in p.parents}
 
     def edit(name, change):
         files[name] = change(files[name].decode("utf-8")).encode("utf-8")
 
     edit("app.toml", lambda t: replace(t, 'name = "nspanel"\n', f'name = "{NAME}"\n', "app.toml"))
     edit("program.nx", lambda t: replace(t, "\nlcd_dev ", "\n//lcd_dev ", "program.nx"))
+    del files["lib/model_hint.nx"]
     edit("pages/pageStartup.nx",
-         lambda t: replace(t, '+tVersion.txt+",eu"', '+tVersion.txt+",us-l"', "pageStartup.nx"))
+         lambda t: replace(t, 'const MODEL = "eu"\n', 'const MODEL = "us-l"\n', "pageStartup.nx"))
     for page in "screensaver", "screensaver2", "screensaver3":
-        for name in f"pages/{page}.page.toml", f"pages/{page}.nx":
-            edit(name, lambda t: remove_model_strip(t, name))
+        edit(f"pages/{page}.page.toml", lambda t: remove_model_strip(t, page))
+        edit(f"pages/{page}.nx",
+             lambda t: replace(t, "../lib/model_hint.nx", "../shared/lib/model_hint_none.nx", page))
 
     for name in files:
         if name.endswith(".page.toml"):
             edit(name, lambda t: shift_page(t, name))
         elif name.endswith(".nx"):
-            for number, line in enumerate(files[name].decode("utf-8").splitlines(), 1):
-                if FIXED_X.match(line):
-                    sys.exit(f"{name}:{number}: a fixed x is not shifted, use a component's x: {line.strip()}")
+            check_fixed_x(files[name].decode("utf-8"), name)
+    for path in sorted(SHARED.rglob("*.nx")):
+        check_fixed_x(path.read_text("utf-8"), path.relative_to(HMI))
 
     if TARGET.exists():
         if tomllib.loads((TARGET / "app.toml").read_text("utf-8")).get("name") != NAME:
@@ -111,6 +119,7 @@ def main():
         path = TARGET / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
+    (TARGET / "shared").symlink_to(os.path.relpath(SHARED, TARGET), target_is_directory=True)
     print(f"Wrote {TARGET}")
 
 

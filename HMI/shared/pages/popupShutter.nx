@@ -1,0 +1,198 @@
+include "../lib/popup.nx" strict
+const PAGE = "popupShutter"
+
+on popupShutter.load:
+  dim = dimValueNormal
+  //get entitiy name
+  tEntity.txt = pageIcons.tTmp1.txt
+  //get entity id
+  entn.txt = pageIcons.tTmp2.txt
+  tIcon1.txt = pageIcons.tTmp3.txt
+  vis p0,0
+  vis tSend,0
+  vis tPosHeading,0
+  vis hPosition,0
+  vis hTilt,0
+  vis bTLeft,0
+  vis bTStop,0
+  vis bTRight,0
+  //page open event
+  // event,pageOpenDetail,typeOfPage,tEntityName
+  tSend.txt = "event,pageOpenDetail,popupShutter," + entn.txt
+  sendCommand()
+  popupShutter.bco = defaultBcoColor
+  b0.bco = defaultBcoColor
+  tIcon1.bco = defaultBcoColor
+  tEntity.bco = defaultBcoColor
+  tInfo1.bco = defaultBcoColor
+  tPosHeading.bco = defaultBcoColor
+  tTiltHeading.bco = defaultBcoColor
+  bUp1.bco = defaultBcoColor
+  bStop1.bco = defaultBcoColor
+  bDown1.bco = defaultBcoColor
+  bTLeft.bco = defaultBcoColor
+  bTStop.bco = defaultBcoColor
+  bTRight.bco = defaultBcoColor
+  b0.pco = defaultFontColor
+  tIcon1.pco = defaultFontColor
+  tEntity.pco = defaultFontColor
+  tInfo1.pco = defaultFontColor
+  tPosHeading.pco = defaultFontColor
+  tTiltHeading.pco = defaultFontColor
+  bUp1.pco = defaultFontColor
+  bStop1.pco = defaultFontColor
+  bDown1.pco = defaultFontColor
+  bTLeft.pco = defaultFontColor
+  bTStop.pco = defaultFontColor
+  bTRight.pco = defaultFontColor
+  if (defaultBcoColor == 0) {
+    hTilt.pic = @pic(picture-0014)
+    hTilt.pic1 = @pic(picture-0013)
+    hTilt.pic2 = @pic(picture-0015)
+    hPosition.pic = @pic(picture-0014)
+    hPosition.pic1 = @pic(picture-0013)
+    hPosition.pic2 = @pic(picture-0015)
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpdateDetail" && tTmp.txt == entn.txt) {
+    // get Position value
+    spstr strCommand.txt,tTmp.txt,"~",2
+    if (tTmp.txt == "disable") {
+      vis tPosHeading,0
+      vis hPosition,0
+    } else {
+      covx tTmp.txt,sys0,0,0
+      hPosition.val = sys0
+      vis tPosHeading,1
+      vis hPosition,1
+    }
+    // set tinfo1 text
+    spstr strCommand.txt,tInfo1.txt,"~",3
+    // set tPosHeading (localization)
+    spstr strCommand.txt,tPosHeading.txt,"~",4
+    // set tIcon1
+    spstr strCommand.txt,tTmp.txt,"~",5
+    if (tTmp.txt != "") {
+      tIcon1.txt = tTmp.txt
+    }
+    // set icon bUp
+    spstr strCommand.txt,tTmp.txt,"~",9
+    if (tTmp.txt == "disable") {
+      tsw bUp1,0
+      spstr strCommand.txt,bUp1.txt,"~",6
+      bUp1.pco = 27501
+    } else if (tTmp.txt == "enable") {
+      spstr strCommand.txt,bUp1.txt,"~",6
+      tsw bUp1,1
+      bUp1.pco = 65535
+    }
+    // set icon bStop
+    spstr strCommand.txt,tTmp.txt,"~",10
+    if (tTmp.txt == "disable") {
+      tsw bStop1,0
+      spstr strCommand.txt,bStop1.txt,"~",7
+      bStop1.pco = 27501
+    } else if (tTmp.txt == "enable") {
+      spstr strCommand.txt,bStop1.txt,"~",7
+      tsw bStop1,1
+      bStop1.pco = 65535
+    }
+    // set icon bDown
+    spstr strCommand.txt,tTmp.txt,"~",11
+    if (tTmp.txt == "disable") {
+      spstr strCommand.txt,bDown1.txt,"~",8
+      tsw bDown1,0
+      bDown1.pco = 27501
+    } else if (tTmp.txt == "enable") {
+      spstr strCommand.txt,bDown1.txt,"~",8
+      tsw bDown1,1
+      bDown1.pco = 65535
+    }
+    // set tTiltHeading (localization)
+    spstr strCommand.txt,tTiltHeading.txt,"~",12
+    // set icon bUp
+    spstr strCommand.txt,tTmp.txt,"~",16
+    if (tTmp.txt == "disable") {
+      tsw bTLeft,0
+      spstr strCommand.txt,bTLeft.txt,"~",13
+      bTLeft.pco = 27501
+      vis bTLeft,1
+    } else if (tTmp.txt == "enable") {
+      spstr strCommand.txt,bTLeft.txt,"~",13
+      tsw bTLeft,1
+      bTLeft.pco = 65535
+      vis bTLeft,1
+    }
+    // set icon bStop
+    spstr strCommand.txt,tTmp.txt,"~",17
+    if (tTmp.txt == "disable") {
+      tsw bTStop,0
+      spstr strCommand.txt,bTStop.txt,"~",14
+      bTStop.pco = 27501
+      vis bTStop,1
+    } else if (tTmp.txt == "enable") {
+      spstr strCommand.txt,bTStop.txt,"~",14
+      tsw bTStop,1
+      bTStop.pco = 65535
+      vis bTStop,1
+    }
+    // set icon bDown
+    spstr strCommand.txt,tTmp.txt,"~",18
+    if (tTmp.txt == "disable") {
+      spstr strCommand.txt,bTRight.txt,"~",15
+      tsw bTRight,0
+      bTRight.pco = 27501
+      vis bTRight,1
+    } else if (tTmp.txt == "enable") {
+      spstr strCommand.txt,bTRight.txt,"~",15
+      tsw bTRight,1
+      bTRight.pco = 65535
+      vis bTRight,1
+    }
+    // set tilt slider
+    spstr strCommand.txt,tTmp.txt,"~",19
+    if (tTmp.txt != "disable") {
+      vis hTilt,1
+      covx tTmp.txt,sys0,0,0
+      hTilt.val = sys0
+    }
+  }
+
+on bDown1.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",down"
+  sendCommand()
+
+on bStop1.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",stop"
+  sendCommand()
+
+on bUp1.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",up"
+  sendCommand()
+
+on hPosition.up:
+  // event,buttonPress2,internalNameEntity,positionSlider,50
+  tSend.txt = "event,buttonPress2," + entn.txt + ",positionSlider,"
+  covx hPosition.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on hTilt.up:
+  // event,buttonPress2,internalNameEntity,positionSlider,50
+  tSend.txt = "event,buttonPress2," + entn.txt + ",tiltSlider,"
+  covx hTilt.val,tTmp.txt,0,0
+  tSend.txt += tTmp.txt
+  sendCommand()
+
+on bTLeft.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",tiltOpen"
+  sendCommand()
+
+on bTStop.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",tiltStop"
+  sendCommand()
+
+on bTRight.down:
+  tSend.txt = "event,buttonPress2," + entn.txt + ",tiltClose"
+  sendCommand()

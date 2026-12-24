@@ -1,0 +1,221 @@
+include "../lib/card.nx" strict
+const PAGE = "cardAlarm"
+
+on cardLChart.load:
+  tSend.txt = "event,renderCurrentPage"
+  sendCommand()
+  dim = dimValueNormal
+  vis p0,0
+  vis tSend,0
+  vis tInstruction,0
+  vis tTmp,0
+  vis tId,0
+  vis bPrev,0
+  vis bNext,0
+  cardLChart.bco = defaultBcoColor
+  //vis x0,0
+  //x0.bco=defaultBcoColor
+  //x0.borderc=defaultBcoColor
+  for (sys0 = 0; sys0 < 32; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      b[sys0].pco = defaultFontColor
+    }
+    if (b[sys0].type == 53 && defaultBcoColor == 6371) {
+      b[sys0].pic = @pic(picture-0001)
+      b[sys0].pic2 = @pic(picture-0002)
+    }
+    if (b[sys0].type == 53 && defaultBcoColor == 0) {
+      b[sys0].pic = @pic(picture-0010)
+      b[sys0].pic2 = @pic(picture-0011)
+    }
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpd") {
+    //draw m0.x,m0.y,m0.x+m0.w,m0.y+m0.h,RED
+    // extract color
+    spstr strCommand.txt,tTmp.txt,"~",14
+    covx tTmp.txt,vaColorL.val,0,0
+    // prepare dark color
+    sys0 = vaColorL.val >> 11 // red
+    vaColorD.val = sys0 * 8 / 10 << 11 // store and shift
+    sys0 = (vaColorL.val >> 5) % 64 // green
+    vaColorD.val = (sys0 * 8 / 10 << 5) + vaColorD.val // store and shift
+    sys0 = vaColorL.val % 32
+    vaColorD.val = sys0 * 8 / 10 + vaColorD.val // store and add
+    //
+    // detect nValues and maxX/Y
+    vNValues.val = 0
+    spstr strCommand.txt,tTmp.txt,"~",vNValues.val+18
+    strlen tTmp.txt,sya0
+    while (sya0 > 0) {
+      //tHeading.txt="last value="+tTmp.txt
+      spstr tTmp.txt,strTmp.txt,":",0
+      covx strTmp.txt,sya1,0,0
+      if (sya1 > vaMaxX.val) {
+        vaMaxX.val = sya1
+      }
+      if (sya1 < vaMinX.val) {
+        vaMinX.val = sya1
+      }
+      spstr tTmp.txt,strTmp.txt,":",1
+      covx strTmp.txt,sya1,0,0
+      if (sya1 > vaMaxY.val) {
+        vaMaxY.val = sya1
+      }
+      if (sya1 < vaMinY.val) {
+        vaMinY.val = sya1
+      }
+      // next
+      vNValues.val++
+      spstr strCommand.txt,tTmp.txt,"~",vNValues.val+18
+      strlen tTmp.txt,sya0
+    }
+    // find first given y axis labels
+    spstr strCommand.txt,tTmp.txt,"~",16 // labels in tTmp.txt
+    sys0 = 0 // <= result (here: first label value)
+    spstr tTmp.txt,strTmp.txt,":",sys0
+    strlen strTmp.txt,sya0
+    while (sya0 > 0) {
+      covx strTmp.txt,sya1,0,0
+      if (sya1 > vaMinY.val) {
+        sys0--
+        if (sys0 >= 0) {
+          // found a y-tick => take is at min...
+          spstr tTmp.txt,strTmp.txt,":",sys0
+          covx strTmp.txt,vaMinY.val,0,0
+        }
+        sya0 = 0
+      } else {
+        // next
+        sys0++
+        spstr tTmp.txt,strTmp.txt,":",sys0
+        strlen strTmp.txt,sya0
+      }
+    }
+    sys1 = sys0 + 1 // last label
+    spstr tTmp.txt,strTmp.txt,":",sys1
+    strlen strTmp.txt,sya0
+    while (sya0 > 0) {
+      covx strTmp.txt,sya1,0,0
+      if (sya1 >= vaMaxY.val) {
+        vaMaxY.val = sya1
+        sya0 = 0
+      } else {
+        // next
+        sys1++
+        spstr tTmp.txt,strTmp.txt,":",sys1
+        strlen strTmp.txt,sya0
+      }
+    }
+    // get first given x axis tick
+    spstr strCommand.txt,strTmp.txt,"~",17 // X-Axis ticks & labels in strTmp.txt
+    covx strTmp.txt,vaMinX.val,0,0
+    //              covx vaMinX.val,strTmp.txt,0,0
+    //              tHeading.txt+=strTmp.txt+":"
+    //              covx vaMaxX.val,strTmp.txt,0,0
+    //              tHeading.txt+=strTmp.txt
+    // calculate unit width
+    vaBottom.val = m0.y + m0.h - 24
+    vaLeft.val = (m0.x + 25 + 40) * 100
+    sya1 = vaMaxX.val - vaMinX.val
+    vaXUnit.val = (m0.w - 25 - 40) * 100 / sya1
+    sya1 = vaMaxY.val - vaMinY.val
+    vaYUnit.val = (m0.h - 24) * 100 / sya1
+    // draw labels
+    // labels still in tTmp.txt
+    line m0.x+25+40-10,m0.y,m0.x+25+40-10,vaBottom.val+5,14823
+    line m0.x+25+40-5,vaBottom.val,m0.x+25+40-15,vaBottom.val,14823
+    if (sys0 > 0) {
+      sys0--
+    }
+    for (sya0 = sys0; sya0 <= sys1; sya0++) {
+      spstr tTmp.txt,strTmp.txt,":",sya0
+      covx strTmp.txt,sya1,0,0
+      sys2 = sya1 % 10
+      sya1 /= 10
+      if (sya1 > 0) {
+        covx sya1,strTmp.txt,0,0
+      } else {
+        strTmp.txt = ""
+      }
+      if (sys2 != 0) {
+        covx sys2,tId.txt,0,0
+        strTmp.txt = strTmp.txt + "." + tId.txt
+      }
+      sya1 = sya1 * 10 + sys2
+      sya1 -= vaMinY.val
+      xstr m0.x+28,-1*vaYUnit.val*sya1/100+vaBottom.val-10,20,20,@font(noto-sans-24),defaultFontColor,RED,2,1,3,strTmp.txt
+      line m0.x+25+40-5,-1*vaYUnit.val*sya1/100+vaBottom.val,m0.x+25+40-15,-1*vaYUnit.val*sya1/100+vaBottom.val,14823
+    }
+    // y achis label
+    spstr strCommand.txt,tTmp.txt,"~",15
+    strlen tTmp.txt,sys1
+    sya1 = (sys1 * 11 + m0.h - 48) / 2
+    for (sys0 = 0; sys0 < sys1; sys0++) {
+      substr tTmp.txt,strTmp.txt,sys0,1
+      xstr m0.x,sys0*-11+m0.y+sya1,24,20,@font(NotoSansMono-Vertical),defaultFontColor,RED,2,1,3,strTmp.txt
+    }
+    //
+    // x axis tick/labels
+    // draw bottom line
+    line m0.x+25+40,vaBottom.val,m0.x+m0.w,vaBottom.val,14823
+    spstr strCommand.txt,tTmp.txt,"~",17 // X-Axis ticks & labels in strTmp.txt
+    //
+    sys1 = 0
+    // extract first tick ~> sya1 contains fist ticks value
+    spstr tTmp.txt,strTmp.txt,"+",sys1
+    strlen strTmp.txt,sya0
+    covx strTmp.txt,sya1,0,0
+    // loop until current ticks label is smaller than the maximum value observed
+    while (sya0 > 0 && sya1 < vaMaxX.val) {
+      sys2 = (sya1 - vaMinX.val) * vaXUnit.val / 100 + m0.x + 25 + 40
+      // draw tick line
+      line sys2,vaBottom.val-5,sys2,vaBottom.val+5,14823
+      // check for label
+      spstr strTmp.txt,strTmp.txt,"^",1
+      strlen strTmp.txt,sya0
+      if (sya0 > 0) {
+        // label found ~> draw
+        xstr -6*sya0+sys2,vaBottom.val+2,sya0*12,22,@font(noto-sans-24),defaultFontColor,defaultBcoColor,1,1,3,strTmp.txt
+      }
+      // next ~> sya1 contains next ticks label
+      sys1++
+      spstr tTmp.txt,strTmp.txt,"+",sys1
+      strlen strTmp.txt,sya0
+      covx strTmp.txt,sya1,0,0
+    }
+    //
+    // draw line segments...
+    sys1 = -2147483648
+    sys2 = -2147483648
+    for (sys0 = 0; sys0 < vNValues.val; sys0++) {
+      // extract x:y from "~" separated payload
+      spstr strCommand.txt,tTmp.txt,"~",sys0+18
+      spstr tTmp.txt,strTmp.txt,":",0
+      covx strTmp.txt,sya0,0,0
+      spstr tTmp.txt,strTmp.txt,":",1
+      covx strTmp.txt,sya1,0,0
+      sya0 = (sya0 - vaMinX.val) * vaXUnit.val / 100 + m0.x + 25 + 40
+      sya1 = (sya1 - vaMinY.val) * vaYUnit.val / -100 + vaBottom.val
+      // draw circle
+      // cir sya0-vaMinX.val*vaXUnit.val/100+m0.x+25+40,sya1-vaMinY.val*vaYUnit.val/-100+vaBottom.val,3,vaColorL.val
+      if (sys1 > 0 && sys2 > 0) {
+        // this is not the first point as the last one has been stored in (sys1,sys2)
+        // ~> connect with a line...
+        //line sys1,sys2,sya0-vaMinX.val*vaXUnit.val/100+m0.x+25+40,sya1-vaMinY.val*vaYUnit.val/-100+vaBottom.val,vaColorD.val
+        line sys1,sys2,sya0,sya1,vaColorD.val
+        //line sys1-1,sys2-1,sya0-1,sya1-1,vaColorL.val
+        //line sys1+1,sys2+1,sya0+1,sya1+1,vaColorL.val
+      }
+      // store current point to (sys1,sys2)
+      //sys1=sya0-vaMinX.val*vaXUnit.val/100+m0.x+25+40
+      //sys2=sya1-vaMinY.val*vaYUnit.val/-100+vaBottom.val
+      sys1 = sya0
+      sys2 = sya1
+    }
+  }
+
+on m0.down:
+  //fill m0.x,m0.y,m0.w,m0.h,RED

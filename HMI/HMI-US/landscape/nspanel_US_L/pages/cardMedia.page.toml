@@ -73,7 +73,7 @@ x = 126
 y = 26
 w = 228
 h = 30
-font = "noto-sans-32-sp5"
+font = "noto-sans-32"
 bco = "#181c18"
 pco = "#ffffff"
 txt = ""
@@ -201,17 +201,6 @@ pco = "#c6c3c6"
 txt = ""
 
 [[component]]
-name = "vaSpeakerList"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 400
-
-[[component]]
-name = "vaSpeakerPos"
-type = "variable"
-
-[[component]]
 name = "t5"
 type = "text"
 x = 408
@@ -248,18 +237,11 @@ w = 24
 h = 310
 
 [[component]]
-name = "vaMenu"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 50
-
-[[component]]
 name = "tSend"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 200
+txt_maxl = 127
 
 [[component]]
 name = "tShuffle"
@@ -285,13 +267,6 @@ name = "tTmp"
 type = "variable"
 sta = 1
 txt = ""
-
-[[component]]
-name = "vaMenuType"
-type = "variable"
-sta = 1
-txt = ""
-txt_maxl = 50
 
 [[component]]
 name = "bEntity1"

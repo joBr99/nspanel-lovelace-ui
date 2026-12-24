@@ -6,6 +6,7 @@ on:
     paths: &paths
       - HMI/HMI-EU/**
       - HMI/HMI-US/**
+      - HMI/shared/**
       - HMI/nspanel.tft
       - HMI/build_us_landscape.py
       - .devcontainer/Dockerfile

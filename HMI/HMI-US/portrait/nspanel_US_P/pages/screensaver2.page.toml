@@ -31,7 +31,7 @@ name = "strCommand"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 1935
+txt_maxl = 1020
 
 [[component]]
 name = "tTime"

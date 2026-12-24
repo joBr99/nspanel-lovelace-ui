@@ -1,0 +1,144 @@
+include "../lib/serial.nx"
+include "../lib/commands.nx"
+
+on popupNotify.load:
+  dim = dimValueNormal
+  vis p0,0
+  vis tSend,0
+  vis tTmp,0
+  vis tInstruction,0
+  vis tId,0
+  vis b1,0
+  vis b2,0
+  popupNotify.bco = defaultBcoColor
+  tHeading.bco = defaultBcoColor
+  b0.bco = defaultBcoColor
+  tText.bco = defaultBcoColor
+  b1.bco = defaultBcoColor
+  b2.bco = defaultBcoColor
+  tIcon.bco = defaultBcoColor
+  tTextAlt.bco = defaultBcoColor
+  tHeading.pco = defaultFontColor
+  b0.pco = defaultFontColor
+  tText.pco = defaultFontColor
+  b1.pco = defaultFontColor
+  b2.pco = defaultFontColor
+  vis tIcon,0
+  vis tTextAlt,0
+  tIcon.pco = defaultFontColor
+  tTextAlt.pco = defaultFontColor
+
+on tmSerial.timer:
+  receiveCommand()
+  while (payloadLength > 0) {
+    // no handleTimeout: the notification has its own timeout
+    handleSettings()
+    if (tInstruction.txt == "dimmode") {
+      dim = dimValueNormal
+    }
+    handleCommand()
+    if (tInstruction.txt == "exitPopup") {
+      prepareExit()
+      sendCommand()
+    }
+    if (tInstruction.txt == "pageType") {
+      sleepTimeout = vaOldSleepT.val
+      openPage()
+      // the new page takes what is left in the buffer
+      payloadLength = 0
+    } else {
+      receiveCommand()
+    }
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "entityUpdateDetail") {
+    // get entn
+    spstr strCommand.txt,entn.txt,"~",1
+    // get Heading
+    spstr strCommand.txt,tHeading.txt,"~",2
+    // heading color
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,sys0,0,0
+    tHeading.pco = sys0
+    // get b1
+    spstr strCommand.txt,b1.txt,"~",4
+    if (b1.txt != "") {
+      vis b1,1
+    }
+    // b1 color
+    spstr strCommand.txt,tTmp.txt,"~",5
+    covx tTmp.txt,sys0,0,0
+    b1.pco = sys0
+    // get b2
+    spstr strCommand.txt,b2.txt,"~",6
+    if (b2.txt != "") {
+      vis b2,1
+    }
+    // b2 color
+    spstr strCommand.txt,tTmp.txt,"~",7
+    covx tTmp.txt,sys0,0,0
+    b2.pco = sys0
+    // get tText
+    spstr strCommand.txt,tText.txt,"~",8
+    // tText color
+    spstr strCommand.txt,tTmp.txt,"~",9
+    covx tTmp.txt,sys0,0,0
+    tText.pco = sys0
+    //preserve old sleepTimeout
+    vaOldSleepT.val = sleepTimeout
+    // sleep timeout
+    spstr strCommand.txt,tTmp.txt,"~",10
+    covx tTmp.txt,sys0,0,0
+    sleepTimeout = sys0
+    //font size
+    spstr strCommand.txt,tTmp.txt,"~",11
+    covx tTmp.txt,sys0,0,0
+    tTextAlt.font = sys0
+    tText.font = sys0
+    //icon
+    spstr strCommand.txt,tIcon.txt,"~",12
+    if (tIcon.txt != "") {
+      vis tIcon,1
+      vis tTextAlt,1
+      vis tText,0
+      tTextAlt.txt = tText.txt
+      tTextAlt.pco = tText.pco
+    }
+    // alt icon color
+    spstr strCommand.txt,tTmp.txt,"~",13
+    covx tTmp.txt,sys0,0,0
+    tIcon.pco = sys0
+  }
+
+// Restores the timeout, and puts the event that closes the notification in tSend.
+function prepareExit():
+  sleepTimeout = vaOldSleepT.val
+  tSend.txt = "event,buttonPress2,popupNotify,bExit"
+
+on b0.down:
+  prepareExit()
+  sendCommand()
+
+on tc0.down:
+  sleepValue = 0
+
+on tmSleep.timer:
+  if (sleepTimeout != 0) {
+    sleepValue += 1
+    if (sleepTimeout <= sleepValue) {
+      sleepValue = 0
+      prepareExit()
+      sendCommand()
+    }
+  }
+
+on b2.down:
+  sleepTimeout = vaOldSleepT.val
+  tSend.txt = "event,buttonPress2," + entn.txt + ",notifyAction,yes"
+  sendCommand()
+
+on b1.down:
+  sleepTimeout = vaOldSleepT.val
+  tSend.txt = "event,buttonPress2," + entn.txt + ",notifyAction,no"
+  sendCommand()

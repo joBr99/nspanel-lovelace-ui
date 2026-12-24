@@ -1,0 +1,257 @@
+include "../lib/popup.nx" strict
+const PAGE = "popupTimer"
+
+on popupTimer.load:
+  dim = dimValueNormal
+  //get entitiy name
+  tEntity.txt = pageIcons.tTmp1.txt
+  //get entity id
+  entn.txt = pageIcons.tTmp2.txt
+  tIcon1.txt = pageIcons.tTmp3.txt
+  tTime.txt = pageIcons.vaTime.txt
+  vis p0,0
+  vis tSend,0
+  vis tTmp,0
+  vis tInstruction,0
+  vis tId,0
+  vis bZ1P,0
+  vis bZ1M,0
+  vis bZ2P,0
+  vis bZ2M,0
+  vis bZ3P,0
+  vis bZ3M,0
+  vis bZ4P,0
+  vis bZ4M,0
+  vis t0,0
+  vis fToggleEdit,0
+  vis b1,0
+  vis b2,0
+  vis b3,0
+  //page open event
+  // event,pageOpenDetail,typeOfPage,tEntityName
+  tSend.txt = "event,pageOpenDetail,popupTimer," + entn.txt
+  sendCommand()
+  popupTimer.bco = defaultBcoColor
+  for (sys0 = 0; sys0 < 34; sys0++) {
+    if (b[sys0].type == 98 || b[sys0].type == 116) {
+      b[sys0].bco = defaultBcoColor
+      //b[sys0].pco=defaultFontColor
+    }
+    if (b[sys0].type == 53 && defaultBcoColor == 0) {
+      b[sys0].pic = @pic(picture-0010)
+      b[sys0].pic2 = @pic(picture-0011)
+    }
+  }
+
+function handleCommand():
+  if (tInstruction.txt == "time") {
+    tTime.txt = pageIcons.vaTime.txt
+  }
+  if (tInstruction.txt == "entityUpdateDetail" && entn.txt == tTmp.txt) {
+    // change icon
+    //spstr strCommand.txt,tIcon1.txt,"~",2
+    vis tIcon1,1
+    // change icon color
+    spstr strCommand.txt,tTmp.txt,"~",3
+    covx tTmp.txt,sys0,0,0
+    tIcon1.pco = sys0
+    //entity name
+    spstr strCommand.txt,entn.txt,"~",4
+    //time remaining minutes
+    spstr strCommand.txt,strTmp.txt,"~",5
+    covx strTmp.txt,n1.val,0,0
+    //time remaining seconds
+    spstr strCommand.txt,strTmp.txt,"~",6
+    covx strTmp.txt,n2.val,0,0
+    //editable flag
+    spstr strCommand.txt,strTmp.txt,"~",7
+    covx strTmp.txt,editable.val,0,0
+    //action b1
+    spstr strCommand.txt,va1.txt,"~",8
+    if (va1.txt == "") {
+      vis b1,0
+    } else {
+      vis b1,1
+    }
+    //action b2
+    spstr strCommand.txt,va2.txt,"~",9
+    if (va2.txt == "") {
+      vis b2,0
+    } else {
+      vis b2,1
+    }
+    //action b3
+    spstr strCommand.txt,va3.txt,"~",10
+    if (va3.txt == "") {
+      vis b3,0
+    } else {
+      vis b3,1
+    }
+    //label b1
+    spstr strCommand.txt,b1.txt,"~",11
+    //label b2
+    spstr strCommand.txt,b2.txt,"~",12
+    //label b3
+    spstr strCommand.txt,b3.txt,"~",13
+    sleepValue = 0
+  }
+
+on b1.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "timer-" + va1.txt
+  sendCommand()
+
+on b2.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "timer-" + va2.txt
+  sendCommand()
+
+on b3.down:
+  tSend.txt = "event,buttonPress2,"
+  tSend.txt += entn.txt + ","
+  tSend.txt += "timer-" + va3.txt
+  sendCommand()
+
+on n1.down:
+  if (n2.pco == 63488) {
+    n2.pco = defaultFontColor
+  }
+  if (editable.val == 1) {
+    if (n1.pco == 63488) {
+      n1.pco = defaultFontColor
+    } else {
+      n1.pco = 63488
+    }
+  }
+  updateEdit()
+  if (tSend.txt != "") {
+    sendCommand()
+  }
+
+on n2.down:
+  if (n1.pco == 63488) {
+    n1.pco = defaultFontColor
+  }
+  if (editable.val == 1) {
+    if (n2.pco == 63488) {
+      n2.pco = defaultFontColor
+    } else {
+      n2.pco = 63488
+    }
+  }
+  updateEdit()
+  if (tSend.txt != "") {
+    sendCommand()
+  }
+
+on bZ1P.down:
+  sys2 = 1
+  changeTime()
+
+on bZ1M.down:
+  sys2 = -1
+  changeTime()
+
+on bZ2P.down:
+  sys2 = 5
+  changeTime()
+
+on bZ2M.down:
+  sys2 = -5
+  changeTime()
+
+on bZ3P.down:
+  sys2 = 10
+  changeTime()
+
+on bZ3M.down:
+  sys2 = -10
+  changeTime()
+
+on bZ4P.down:
+  sys2 = 15
+  changeTime()
+
+on bZ4M.down:
+  sys2 = -15
+  changeTime()
+
+// Adds sys2 to the selected number, the minutes or the seconds.
+function changeTime():
+  if (n1.pco == 63488) {
+    n1.val += sys2
+    if (n1.val > 59) {
+      n1.val = 59
+    }
+    if (n1.val < 0) {
+      n1.val = 0
+    }
+  }
+  if (n2.pco == 63488) {
+    n2.val += sys2
+    if (n2.val > 59) {
+      n2.val = 59
+    }
+    if (n2.val < 0) {
+      n2.val = 0
+    }
+  }
+
+// Shows the buttons that change the time while a number is selected, and the
+// timer's own buttons otherwise. tSend gets the event that starts the timer with
+// the changed time, or an empty text when there is nothing to send.
+function updateEdit():
+  tSend.txt = ""
+  sys0 = 0
+  if (n1.pco == 63488 || n2.pco == 63488) {
+    if (fToggleEdit.txt == "hidden") {
+      sys0 = 1
+    }
+  } else if (fToggleEdit.txt == "shown") {
+    sys0 = 1
+  }
+  if (sys0 == 1) {
+    if (editable.val == 1 && fToggleEdit.txt == "hidden") {
+      vis bZ1P,1
+      vis bZ1M,1
+      vis bZ2P,1
+      vis bZ2M,1
+      vis bZ3P,1
+      vis bZ3M,1
+      vis bZ4P,1
+      vis bZ4M,1
+      vis t0,1
+      vis b1,0
+      vis b2,0
+      vis b3,0
+      fToggleEdit.txt = "shown"
+    } else {
+      vis bZ1P,0
+      vis bZ1M,0
+      vis bZ2P,0
+      vis bZ2M,0
+      vis bZ3P,0
+      vis bZ3M,0
+      vis bZ4P,0
+      vis bZ4M,0
+      vis t0,0
+      if (va1.txt != "") {
+        vis b1,1
+      }
+      if (va2.txt != "") {
+        vis b2,1
+      }
+      if (va3.txt != "") {
+        vis b3,1
+      }
+      fToggleEdit.txt = "hidden"
+      tSend.txt = "event,buttonPress2,"
+      tSend.txt += entn.txt + ","
+      covx n1.val,strTmp.txt,0,0
+      tSend.txt += "timer-start,00:" + strTmp.txt + ":"
+      covx n2.val,strTmp.txt,0,0
+      tSend.txt += strTmp.txt
+    }
+  }
