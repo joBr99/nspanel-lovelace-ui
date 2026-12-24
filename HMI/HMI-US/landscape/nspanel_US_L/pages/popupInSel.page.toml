@@ -1,0 +1,347 @@
+[page]
+name = "popupInSel"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0000"
+
+[[component]]
+name = "tEntity"
+type = "text"
+x = 107
+y = 21
+w = 263
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 25
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 26
+y = 21
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+
+[[component]]
+name = "b0"
+type = "button"
+x = 412
+y = 8
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 960
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "mode"
+type = "variable"
+val = 1
+
+[[component]]
+name = "mode_temp"
+type = "variable"
+
+[[component]]
+name = "tmCooldown"
+type = "timer"
+tim = 100
+en = 0
+
+[[component]]
+name = "bMode1"
+type = "button"
+x = 26
+y = 67
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode3"
+type = "button"
+x = 274
+y = 67
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode2"
+type = "button"
+x = 150
+y = 67
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bModeNext"
+type = "button"
+x = 405
+y = 157
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "vaModePos"
+type = "variable"
+
+[[component]]
+name = "vaModeList"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 900
+
+[[component]]
+name = "vaModeCur"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "vaType"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "bMode4"
+type = "button"
+x = 26
+y = 130
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode5"
+type = "button"
+x = 150
+y = 130
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode6"
+type = "button"
+x = 274
+y = 130
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode7"
+type = "button"
+x = 26
+y = 193
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode8"
+type = "button"
+x = 150
+y = 193
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode9"
+type = "button"
+x = 274
+y = 193
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode12"
+type = "button"
+x = 274
+y = 251
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode11"
+type = "button"
+x = 150
+y = 251
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode10"
+type = "button"
+x = 26
+y = 251
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1

@@ -1,0 +1,589 @@
+[page]
+name = "cardThermo"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0000"
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 406
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 750
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 79
+y = 26
+w = 320
+h = 30
+font = "noto-sans-32-sp5"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tStatus"
+type = "text"
+x = 26
+y = 190
+w = 115
+h = 54
+bco = "#181c18"
+pco = "#c6c3c6"
+ycen = 0
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "tCF1"
+type = "text"
+x = 431
+y = 116
+w = 25
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "xTempDest1"
+type = "xfloat"
+x = 310
+y = 118
+w = 120
+h = 60
+font = "NotoSans-Bold"
+bco = "#181c18"
+pco = "#ffffff"
+vvs1 = 1
+
+[[component]]
+name = "xTempMin1"
+type = "xfloat"
+x = 398
+y = 71
+w = 24
+h = 22
+vvs1 = 1
+
+[[component]]
+name = "xTempMax1"
+type = "xfloat"
+x = 422
+y = 70
+w = 23
+h = 23
+vvs1 = 1
+
+[[component]]
+name = "xTempStep1"
+type = "xfloat"
+x = 400
+y = 91
+w = 45
+h = 20
+vvs1 = 1
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 24
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bt0"
+type = "dual-state-button"
+x = 27
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+txt = ""
+
+[[component]]
+name = "bt2"
+type = "dual-state-button"
+x = 135
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+txt = ""
+
+[[component]]
+name = "bt4"
+type = "dual-state-button"
+x = 243
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+txt = ""
+
+[[component]]
+name = "bt6"
+type = "dual-state-button"
+x = 351
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+txt = ""
+
+[[component]]
+name = "bt1"
+type = "dual-state-button"
+x = 81
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+val = 1
+txt = ""
+
+[[component]]
+name = "bt3"
+type = "dual-state-button"
+x = 189
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+val = 1
+txt = ""
+
+[[component]]
+name = "bt5"
+type = "dual-state-button"
+x = 297
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+val = 1
+txt = ""
+
+[[component]]
+name = "bt7"
+type = "dual-state-button"
+x = 405
+y = 254
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#ff8200"
+val = 1
+txt = ""
+
+[[component]]
+name = "va0"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va1"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va2"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va3"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va4"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va5"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va6"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "va7"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "btUp1"
+type = "dual-state-button"
+x = 346
+y = 67
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "btDown1"
+type = "dual-state-button"
+x = 346
+y = 179
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 455
+y = 5
+w = 25
+h = 310
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 27
+y = 0
+w = 426
+h = 9
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 24
+h = 310
+
+[[component]]
+name = "tCurTempLbl"
+type = "text"
+x = 28
+y = 85
+w = 115
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "Currently"
+txt_maxl = 30
+
+[[component]]
+name = "tStateLbl"
+type = "text"
+x = 27
+y = 156
+w = 115
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "State"
+txt_maxl = 30
+
+[[component]]
+name = "bUp2"
+type = "dual-state-button"
+x = 193
+y = 67
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "tCF2"
+type = "text"
+x = 278
+y = 116
+w = 25
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "xTempDest2"
+type = "xfloat"
+x = 157
+y = 118
+w = 120
+h = 60
+font = "NotoSans-Bold"
+bco = "#181c18"
+pco = "#ffffff"
+vvs1 = 1
+
+[[component]]
+name = "bDown2"
+type = "dual-state-button"
+x = 193
+y = 179
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "btUp"
+type = "dual-state-button"
+x = 380
+y = 129
+w = 75
+h = 75
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "xTempDest"
+type = "xfloat"
+x = 233
+y = 133
+w = 120
+h = 60
+font = "NotoSans-Bold"
+bco = "#181c18"
+pco = "#ffffff"
+vvs1 = 1
+
+[[component]]
+name = "btDown"
+type = "dual-state-button"
+x = 152
+y = 132
+w = 75
+h = 75
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "tCF"
+type = "text"
+x = 354
+y = 132
+w = 25
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tCurTemp"
+type = "text"
+x = 28
+y = 119
+w = 115
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "btDetail"
+type = "dual-state-button"
+x = 270
+y = 198
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#181c18"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "tmSendTemp"
+type = "timer"
+tim = 800
+en = 0
+
+[[component]]
+name = "tmSendHighLow"
+type = "timer"
+tim = 800
+en = 0
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80

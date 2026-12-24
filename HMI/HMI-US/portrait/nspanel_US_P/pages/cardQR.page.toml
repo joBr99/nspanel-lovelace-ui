@@ -1,0 +1,308 @@
+[page]
+name = "cardQR"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "btOnOff1"
+type = "dual-state-button"
+x = 249
+y = 285
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 262
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 9
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 400
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 310
+y = 5
+w = 8
+h = 475
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 12
+y = 0
+w = 295
+h = 10
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 9
+h = 475
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tEntity1"
+type = "text"
+x = 82
+y = 295
+w = 163
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity1"
+txt_maxl = 30
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 25
+y = 294
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "bText1"
+type = "button"
+x = 84
+y = 342
+w = 212
+h = 30
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "btOnOff2"
+type = "dual-state-button"
+x = 251
+y = 382
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "tEntity2"
+type = "text"
+x = 83
+y = 394
+w = 165
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity1"
+txt_maxl = 30
+
+[[component]]
+name = "tIcon2"
+type = "text"
+x = 26
+y = 393
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "bText2"
+type = "button"
+x = 80
+y = 439
+w = 213
+h = 30
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 66
+y = 26
+w = 184
+h = 30
+font = "noto-sans-32-sp3"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "entn1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "type1"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type2"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "m0"
+type = "hotspot"
+x = 57
+y = 77
+w = 200
+h = 200
+
+[[component]]
+name = "vaQR"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "m1"
+type = "hotspot"
+x = 57
+y = 144
+w = 200
+h = 200
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50

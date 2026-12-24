@@ -1,0 +1,67 @@
+[page]
+name = "pageIcons"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 479
+h = 319
+pic = "picture-0000"
+
+[[component]]
+name = "tTmp1"
+type = "text"
+vscope = 1
+x = 317
+y = 8
+w = 146
+h = 69
+font = "NotoSans-Regular"
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tTmp2"
+type = "text"
+vscope = 1
+x = 317
+y = 82
+w = 146
+h = 69
+font = "NotoSans-Regular"
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "vaTime"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "vaDate"
+type = "variable"
+vscope = 1
+sta = 1
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "tTmp3"
+type = "text"
+vscope = 1
+x = 317
+y = 154
+w = 146
+h = 69
+font = "NotoSans-Regular"
+txt = ""

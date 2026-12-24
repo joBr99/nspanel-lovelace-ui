@@ -1,0 +1,480 @@
+[page]
+name = "cardGrid2"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+pic = "picture-0000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 479
+h = 319
+pic = "picture-0000"
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 126
+y = 26
+w = 227
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tEntity1"
+type = "text"
+x = 23
+y = 155
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity1"
+txt_maxl = 30
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 700
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 415
+y = 290
+w = 34
+h = 30
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 15
+y = 290
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "text"
+x = 126
+y = 290
+w = 39
+h = 30
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 25
+y = 16
+w = 49
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 406
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "mSpecial"
+type = "hotspot"
+x = 323
+y = 0
+w = 83
+h = 67
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "type1"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type2"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type3"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type4"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "bEntity1"
+type = "button"
+x = 23
+y = 75
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bEntity2"
+type = "button"
+x = 133
+y = 75
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tEntity2"
+type = "text"
+x = 134
+y = 155
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity2"
+txt_maxl = 30
+
+[[component]]
+name = "bEntity3"
+type = "button"
+x = 248
+y = 75
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tEntity3"
+type = "text"
+x = 248
+y = 155
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity3"
+txt_maxl = 30
+
+[[component]]
+name = "bEntity4"
+type = "button"
+x = 359
+y = 75
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tEntity4"
+type = "text"
+x = 359
+y = 155
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity4"
+txt_maxl = 30
+
+[[component]]
+name = "tEntity5"
+type = "text"
+x = 22
+y = 274
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity5"
+txt_maxl = 30
+
+[[component]]
+name = "bEntity5"
+type = "button"
+x = 22
+y = 194
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bEntity6"
+type = "button"
+x = 134
+y = 194
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tEntity6"
+type = "text"
+x = 134
+y = 274
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity6"
+txt_maxl = 30
+
+[[component]]
+name = "type5"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type6"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn6"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tmLP"
+type = "timer"
+tim = 500
+en = 0
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 455
+y = 5
+w = 25
+h = 310
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 27
+y = 0
+w = 426
+h = 9
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 24
+h = 310
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "bEntity7"
+type = "button"
+x = 247
+y = 194
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tEntity7"
+type = "text"
+x = 247
+y = 274
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity7"
+txt_maxl = 30
+
+[[component]]
+name = "bEntity8"
+type = "button"
+x = 359
+y = 194
+w = 100
+h = 80
+style = 0
+font = "NotoSans-Bold"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tEntity8"
+type = "text"
+x = 359
+y = 274
+w = 100
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = "tEntity8"
+txt_maxl = 30
+
+[[component]]
+name = "type7"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn7"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "type8"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn8"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80

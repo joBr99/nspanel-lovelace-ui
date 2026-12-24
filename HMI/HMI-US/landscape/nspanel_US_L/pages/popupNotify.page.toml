@@ -1,0 +1,187 @@
+[page]
+name = "popupNotify"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0000"
+
+[[component]]
+name = "b0"
+type = "button"
+x = 412
+y = 8
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 421
+y = 277
+w = 34
+h = 30
+txt = ""
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1000
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 15
+y = 290
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "text"
+x = 115
+y = 290
+w = 100
+h = 29
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 38
+y = 26
+w = 345
+h = 30
+font = "noto-sans-32-sp5"
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tText"
+type = "text"
+x = 38
+y = 74
+w = 397
+h = 171
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+ycen = 0
+txt = ""
+txt_maxl = 500
+isbr = 1
+
+[[component]]
+name = "b2"
+type = "button"
+x = 254
+y = 261
+w = 182
+h = 50
+style = 0
+font = "noto-sans-32-sp5"
+pic = "picture-0008"
+bco = "#181c18"
+pic2 = "picture-0008"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "b1"
+type = "button"
+x = 39
+y = 261
+w = 182
+h = 50
+style = 0
+font = "noto-sans-32-sp5"
+pic = "picture-0008"
+bco = "#181c18"
+pic2 = "picture-0008"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "vaOldSleepT"
+type = "variable"
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "tTextAlt"
+type = "text"
+x = 150
+y = 74
+w = 285
+h = 171
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+ycen = 0
+txt = ""
+txt_maxl = 500
+isbr = 1
+
+[[component]]
+name = "tIcon"
+type = "text"
+x = 38
+y = 74
+w = 109
+h = 171
+font = "NotoSans-Bold"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 250
+isbr = 1

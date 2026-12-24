@@ -1,0 +1,590 @@
+[page]
+name = "screensaver2"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#000000"
+pic = "picture-0020"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 1
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1979
+
+[[component]]
+name = "tTime"
+type = "text"
+x = 125
+y = 15
+w = 192
+h = 60
+font = "NotoSans-Bold"
+bco = "#000000"
+pco = "#ffffff"
+xcen = 2
+txt = "21:32"
+txt_maxl = 15
+
+[[component]]
+name = "tDate"
+type = "text"
+x = 95
+y = 76
+w = 222
+h = 30
+bco = "#000000"
+pco = "#ffffff"
+xcen = 2
+txt = "Thursday, 02.02"
+txt_maxl = 30
+
+[[component]]
+name = "tMainIcon"
+type = "text"
+x = 14
+y = 15
+w = 70
+h = 65
+font = "NotoSans-Bold"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "tMainText"
+type = "text"
+x = 8
+y = 86
+w = 82
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e1Name"
+type = "text"
+x = 20
+y = 260
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e1Val"
+type = "text"
+x = 20
+y = 317
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e1Icon"
+type = "text"
+x = 20
+y = 286
+w = 70
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 25
+
+[[component]]
+name = "tAMPM"
+type = "text"
+x = 276
+y = 29
+w = 40
+h = 32
+bco = "#000000"
+pco = "#ffffff"
+txt = "PM"
+
+[[component]]
+name = "vaTap"
+type = "variable"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "d1Val"
+type = "text"
+x = 50
+y = 151
+w = 195
+h = 30
+bco = "#000000"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+
+[[component]]
+name = "d1Icon"
+type = "text"
+x = 15
+y = 151
+w = 30
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 0
+y = 440
+w = 160
+h = 40
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#42719c"
+ycen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "tIcon2"
+type = "text"
+x = 160
+y = 440
+w = 160
+h = 40
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#42719c"
+ycen = 0
+txt = ""
+txt_maxl = 16
+
+[[component]]
+name = "tTimeAdd"
+type = "text"
+x = 95
+y = 110
+w = 224
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+ycen = 2
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tm0"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "xc1"
+type = "variable"
+
+[[component]]
+name = "yc1"
+type = "variable"
+
+[[component]]
+name = "xc2"
+type = "variable"
+
+[[component]]
+name = "yc2"
+type = "variable"
+
+[[component]]
+name = "ycR"
+type = "variable"
+
+[[component]]
+name = "xcR"
+type = "variable"
+
+[[component]]
+name = "strTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "d2Val"
+type = "text"
+x = 50
+y = 184
+w = 194
+h = 30
+bco = "#000000"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+
+[[component]]
+name = "d2Icon"
+type = "text"
+x = 14
+y = 183
+w = 30
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "d3Icon"
+type = "text"
+x = 14
+y = 216
+w = 30
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "d3Val"
+type = "text"
+x = 50
+y = 217
+w = 193
+h = 30
+bco = "#000000"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+
+[[component]]
+name = "e2Name"
+type = "text"
+x = 93
+y = 260
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e2Icon"
+type = "text"
+x = 94
+y = 286
+w = 70
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "e2Val"
+type = "text"
+x = 94
+y = 317
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e3Name"
+type = "text"
+x = 168
+y = 260
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e3Icon"
+type = "text"
+x = 168
+y = 286
+w = 70
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "e3Val"
+type = "text"
+x = 168
+y = 317
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e4Name"
+type = "text"
+x = 20
+y = 346
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e4Icon"
+type = "text"
+x = 20
+y = 372
+w = 70
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "e4Val"
+type = "text"
+x = 20
+y = 403
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e5Name"
+type = "text"
+x = 94
+y = 346
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e5Icon"
+type = "text"
+x = 94
+y = 372
+w = 70
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "e5Val"
+type = "text"
+x = 94
+y = 403
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e6Name"
+type = "text"
+x = 167
+y = 346
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "e6Icon"
+type = "text"
+x = 167
+y = 372
+w = 70
+h = 30
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "e6Val"
+type = "text"
+x = 167
+y = 403
+w = 70
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "f5Icon"
+type = "text"
+x = 259
+y = 380
+w = 50
+h = 50
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "f4Icon"
+type = "text"
+x = 259
+y = 323
+w = 50
+h = 50
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "f2Icon"
+type = "text"
+x = 259
+y = 209
+w = 50
+h = 50
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "f3Icon"
+type = "text"
+x = 259
+y = 266
+w = 50
+h = 50
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "f1Icon"
+type = "text"
+x = 259
+y = 152
+w = 50
+h = 50
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 4
+
+[[component]]
+name = "tNotifyHead"
+type = "text"
+x = 0
+y = 260
+w = 320
+h = 46
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+ycen = 0
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "tNotifyText"
+type = "text"
+x = 0
+y = 306
+w = 320
+h = 133
+bco = "#000000"
+pco = "#ffffff"
+ycen = 0
+txt = ""
+txt_maxl = 120
+isbr = 1

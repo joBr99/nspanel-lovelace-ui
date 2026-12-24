@@ -1,0 +1,236 @@
+[page]
+name = "pageTest"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#101010"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 479
+h = 319
+pic = "picture-0000"
+
+[[component]]
+name = "b0"
+type = "button"
+x = 0
+y = 0
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "entities"
+
+[[component]]
+name = "b3"
+type = "button"
+x = 347
+y = 184
+w = 102
+h = 63
+font = "NotoSans-Regular"
+pic = "picture-0000"
+pic2 = "picture-0000"
+txt = "disable recmod"
+txt_maxl = 20
+isbr = 1
+
+[[component]]
+name = "b6"
+type = "button"
+x = 0
+y = 41
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "shutter"
+
+[[component]]
+name = "b4"
+type = "button"
+x = 0
+y = 82
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "light"
+
+[[component]]
+name = "b5"
+type = "button"
+x = 100
+y = 0
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "thermo"
+
+[[component]]
+name = "b7"
+type = "button"
+x = 100
+y = 41
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "media"
+
+[[component]]
+name = "b8"
+type = "button"
+x = 94
+y = 161
+w = 106
+h = 40
+font = "NotoSans-Regular"
+txt = "screens"
+
+[[component]]
+name = "b9"
+type = "button"
+x = 0
+y = 122
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "notify"
+
+[[component]]
+name = "b10"
+type = "button"
+x = 100
+y = 81
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "alarm"
+
+[[component]]
+name = "b11"
+type = "button"
+x = 100
+y = 121
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "grid"
+
+[[component]]
+name = "b1"
+type = "button"
+x = 349
+y = 252
+w = 102
+h = 63
+font = "NotoSans-Regular"
+pic = "picture-0000"
+pic2 = "picture-0000"
+txt = "bauds=115200"
+txt_maxl = 20
+isbr = 1
+
+[[component]]
+name = "b2"
+type = "button"
+x = 0
+y = 162
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "qr"
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "tBench"
+type = "text"
+x = 207
+y = 287
+w = 88
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "b12"
+type = "button"
+x = 0
+y = 202
+w = 100
+h = 40
+font = "NotoSans-Regular"
+txt = "power"
+
+[[component]]
+name = "b13"
+type = "button"
+x = 406
+y = 133
+w = 43
+h = 50
+txt = "showqq"
+isbr = 1
+
+[[component]]
+name = "b15"
+type = "button"
+x = 99
+y = 270
+w = 100
+h = 50
+txt = "cardLchart"
+
+[[component]]
+name = "b16"
+type = "button"
+x = 0
+y = 270
+w = 100
+h = 50
+txt = "chart"
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 212
+y = 253
+w = 71
+h = 30
+txt = "x"
+txt_maxl = 30
+
+[[component]]
+name = "strTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2

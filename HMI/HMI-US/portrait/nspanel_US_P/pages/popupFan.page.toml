@@ -1,0 +1,254 @@
+[page]
+name = "popupFan"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "tEntity"
+type = "text"
+x = 63
+y = 21
+w = 192
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 25
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 11
+y = 21
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+
+[[component]]
+name = "b0"
+type = "button"
+x = 262
+y = 11
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "t1"
+type = "text"
+x = 15
+y = 142
+w = 211
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "hSpeed"
+type = "slider"
+x = 16
+y = 177
+w = 250
+h = 44
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "btOnOff1"
+type = "dual-state-button"
+x = 260
+y = 117
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 272
+y = 447
+w = 34
+h = 30
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 500
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 0
+y = 450
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "text"
+x = 90
+y = 450
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "mode"
+type = "variable"
+val = 1
+
+[[component]]
+name = "mode_temp"
+type = "variable"
+
+[[component]]
+name = "tmCooldown"
+type = "timer"
+tim = 100
+en = 0
+
+[[component]]
+name = "bMode1"
+type = "button"
+x = 29
+y = 256
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode2"
+type = "button"
+x = 169
+y = 255
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bMode3"
+type = "button"
+x = 29
+y = 330
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+isbr = 1
+
+[[component]]
+name = "bModeNext"
+type = "button"
+x = 208
+y = 330
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "vaModeCur"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 400
+
+[[component]]
+name = "vaModeList"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 400
+
+[[component]]
+name = "vaModePos"
+type = "variable"
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200

@@ -1,0 +1,536 @@
+[page]
+name = "cardPower"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 262
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 9
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1000
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 311
+y = 5
+w = 7
+h = 475
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 11
+y = 0
+w = 299
+h = 8
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 9
+h = 310
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 66
+y = 26
+w = 184
+h = 30
+font = "noto-sans-32-sp3"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "t4Icon"
+type = "text"
+x = 129
+y = 378
+w = 60
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "t5Icon"
+type = "text"
+x = 208
+y = 378
+w = 60
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "t0Icon"
+type = "text"
+x = 50
+y = 108
+w = 60
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#008200"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "t2Icon"
+type = "text"
+x = 210
+y = 108
+w = 60
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "h1"
+type = "slider"
+x = 139
+y = 169
+w = 44
+h = 72
+mode = 1
+sta = 2
+psta = 1
+pic = "picture-0018"
+pic1 = "picture-0018"
+pic2 = "picture-0006"
+val = 600
+maxval = 1200
+
+[[component]]
+name = "t1Icon"
+type = "text"
+x = 130
+y = 108
+w = 60
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#ffff00"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "h4"
+type = "slider"
+x = 139
+y = 305
+w = 44
+h = 72
+mode = 1
+sta = 2
+psta = 1
+pic = "picture-0018"
+pic1 = "picture-0018"
+pic2 = "picture-0006"
+val = 600
+maxval = 1200
+
+[[component]]
+name = "t1"
+type = "text"
+x = 46
+y = 244
+w = 230
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "tm0"
+type = "timer"
+tim = 100
+
+[[component]]
+name = "h0"
+type = "slider"
+x = 61
+y = 169
+w = 44
+h = 72
+mode = 1
+sta = 2
+psta = 1
+pic = "picture-0018"
+pic1 = "picture-0018"
+pic2 = "picture-0006"
+val = 600
+maxval = 1200
+
+[[component]]
+name = "t3Icon"
+type = "text"
+x = 50
+y = 378
+w = 60
+h = 60
+style = 1
+borderc = "#42719c"
+font = "font-03"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "h2"
+type = "slider"
+x = 217
+y = 169
+w = 44
+h = 72
+mode = 1
+sta = 2
+psta = 1
+pic = "picture-0018"
+pic1 = "picture-0018"
+pic2 = "picture-0006"
+val = 600
+maxval = 1200
+
+[[component]]
+name = "h5"
+type = "slider"
+x = 217
+y = 305
+w = 44
+h = 72
+mode = 1
+sta = 2
+psta = 1
+pic = "picture-0018"
+pic1 = "picture-0018"
+pic2 = "picture-0006"
+val = 600
+maxval = 1200
+
+[[component]]
+name = "h3"
+type = "slider"
+x = 61
+y = 305
+w = 44
+h = 72
+mode = 1
+sta = 2
+psta = 1
+pic = "picture-0018"
+pic1 = "picture-0018"
+pic2 = "picture-0006"
+val = 600
+maxval = 1200
+
+[[component]]
+name = "t0u"
+type = "text"
+x = 40
+y = 77
+w = 80
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t1u"
+type = "text"
+x = 120
+y = 77
+w = 80
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t2u"
+type = "text"
+x = 200
+y = 77
+w = 80
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t5u"
+type = "text"
+x = 197
+y = 439
+w = 80
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t4u"
+type = "text"
+x = 118
+y = 439
+w = 80
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t3u"
+type = "text"
+x = 38
+y = 439
+w = 80
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "t0Speed"
+type = "variable"
+
+[[component]]
+name = "t1Speed"
+type = "variable"
+
+[[component]]
+name = "t3Speed"
+type = "variable"
+
+[[component]]
+name = "t4Speed"
+type = "variable"
+
+[[component]]
+name = "t5Speed"
+type = "variable"
+
+[[component]]
+name = "t2Speed"
+type = "variable"
+
+[[component]]
+name = "tHome"
+type = "text"
+x = 178
+y = 247
+w = 60
+h = 55
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+isbr = 1
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tHome2"
+type = "text"
+x = 239
+y = 247
+w = 35
+h = 55
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+isbr = 1
+
+[[component]]
+name = "tHomeO"
+type = "text"
+x = 48
+y = 247
+w = 61
+h = 55
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+isbr = 1
+
+[[component]]
+name = "tHomeO2"
+type = "text"
+x = 108
+y = 247
+w = 35
+h = 55
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+isbr = 1
+
+[[component]]
+name = "t0o"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "t1o"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "t2o"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "t3o"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "t4o"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1
+
+[[component]]
+name = "t5o"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 1

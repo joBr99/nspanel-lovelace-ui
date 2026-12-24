@@ -1,0 +1,179 @@
+[page]
+name = "pageStartup"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0000"
+
+[[component]]
+name = "tSend"
+type = "text"
+x = 15
+y = 0
+w = 230
+h = 23
+txt_maxl = 100
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 423
+y = 0
+w = 34
+h = 30
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 178
+y = 0
+w = 119
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "text"
+x = 297
+y = 0
+w = 125
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tMsg1"
+type = "text"
+x = 57
+y = 223
+w = 375
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#ffffff"
+txt = "Waiting for content ..."
+txt_maxl = 40
+
+[[component]]
+name = "tmSpinner"
+type = "timer"
+tim = 80
+
+[[component]]
+name = "frame_ptr"
+type = "number"
+x = 26
+y = 34
+w = 100
+h = 30
+
+[[component]]
+name = "spinner_w"
+type = "number"
+x = 26
+y = 67
+w = 100
+h = 30
+val = 140
+
+[[component]]
+name = "frapic_w"
+type = "number"
+x = 26
+y = 100
+w = 100
+h = 30
+val = 1960
+
+[[component]]
+name = "tMsg2"
+type = "text"
+x = 40
+y = 256
+w = 408
+h = 25
+bco = "#181c18"
+pco = "#ffffff"
+txt = "This is taking longer than usual,"
+txt_maxl = 100
+isbr = 1
+
+[[component]]
+name = "tMsg3"
+type = "text"
+x = 40
+y = 278
+w = 408
+h = 25
+bco = "#181c18"
+pco = "#ffffff"
+txt = "please check your backend configuration"
+txt_maxl = 100
+isbr = 1
+
+[[component]]
+name = "usual_cnt"
+type = "number"
+x = 27
+y = 134
+w = 100
+h = 30
+
+[[component]]
+name = "mSpinner"
+type = "hotspot"
+x = 169
+y = 49
+w = 140
+h = 140
+
+[[component]]
+name = "bSendStartup"
+type = "button"
+x = 395
+y = 39
+w = 63
+h = 50
+txt = "startup"
+
+[[component]]
+name = "tVersion"
+type = "text"
+x = 402
+y = 101
+w = 78
+h = 72
+txt = "55"
+
+[[component]]
+name = "strTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2

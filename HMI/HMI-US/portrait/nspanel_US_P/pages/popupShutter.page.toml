@@ -1,0 +1,261 @@
+[page]
+name = "popupShutter"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "tEntity"
+type = "text"
+x = 68
+y = 48
+w = 195
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity1"
+txt_maxl = 25
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 15
+y = 63
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+
+[[component]]
+name = "b0"
+type = "button"
+x = 264
+y = 8
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 500
+
+[[component]]
+name = "bDown1"
+type = "button"
+x = 251
+y = 138
+w = 60
+h = 60
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bStop1"
+type = "button"
+x = 188
+y = 138
+w = 60
+h = 60
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bUp1"
+type = "button"
+x = 125
+y = 138
+w = 60
+h = 60
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "hPosition"
+type = "slider"
+x = 11
+y = 213
+w = 300
+h = 44
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "tPosHeading"
+type = "text"
+x = 11
+y = 183
+w = 114
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "Position"
+txt_maxl = 30
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tInfo1"
+type = "text"
+x = 68
+y = 76
+w = 195
+h = 30
+bco = "#181c18"
+pco = "#949694"
+xcen = 0
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tTiltHeading"
+type = "text"
+x = 11
+y = 335
+w = 113
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "hTilt"
+type = "slider"
+x = 11
+y = 365
+w = 300
+h = 44
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "bTLeft"
+type = "button"
+x = 125
+y = 291
+w = 60
+h = 60
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bTStop"
+type = "button"
+x = 187
+y = 291
+w = 60
+h = 60
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bTRight"
+type = "button"
+x = 249
+y = 291
+w = 60
+h = 60
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200

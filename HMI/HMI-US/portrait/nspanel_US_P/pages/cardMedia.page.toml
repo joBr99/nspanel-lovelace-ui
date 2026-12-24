@@ -1,0 +1,518 @@
+[page]
+name = "cardMedia"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 262
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 9
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 750
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 122
+y = 0
+w = 100
+h = 20
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 68
+y = 26
+w = 184
+h = 30
+font = "noto-sans-32-sp3"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tTitle"
+type = "text"
+x = 84
+y = 78
+w = 236
+h = 25
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tAuthor"
+type = "text"
+x = 85
+y = 108
+w = 235
+h = 25
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "t2"
+type = "text"
+x = 230
+y = 161
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "tPlayPause"
+type = "text"
+x = 135
+y = 161
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "t0"
+type = "text"
+x = 40
+y = 161
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "hVolume"
+type = "slider"
+x = 36
+y = 238
+w = 250
+h = 44
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmCooldown"
+type = "timer"
+tim = 100
+en = 0
+
+[[component]]
+name = "t1"
+type = "text"
+x = 93
+y = 295
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "t3"
+type = "text"
+x = 176
+y = 295
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "vaSpeakerList"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 400
+
+[[component]]
+name = "vaSpeakerPos"
+type = "variable"
+
+[[component]]
+name = "t5"
+type = "text"
+x = 259
+y = 295
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = ""
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 311
+y = 5
+w = 8
+h = 470
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 12
+y = 0
+w = 301
+h = 9
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 9
+h = 310
+
+[[component]]
+name = "vaMenu"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "tShuffle"
+type = "text"
+x = 10
+y = 295
+w = 50
+h = 50
+font = "font-03"
+bco = "#181c18"
+pco = "#c6c3c6"
+txt = "x"
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "vaMenuType"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "bEntity1"
+type = "button"
+x = 11
+y = 75
+w = 71
+h = 62
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bEntity2"
+type = "button"
+x = 11
+y = 390
+w = 55
+h = 55
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bEntity3"
+type = "button"
+x = 72
+y = 390
+w = 55
+h = 55
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bEntity4"
+type = "button"
+x = 133
+y = 390
+w = 55
+h = 55
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bEntity5"
+type = "button"
+x = 194
+y = 390
+w = 55
+h = 55
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tmLP"
+type = "timer"
+tim = 500
+en = 0
+
+[[component]]
+name = "type1"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type2"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type3"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type4"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "type5"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tEntity1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tEntity2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tEntity3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tEntity4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tEntity5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "bEntity6"
+type = "button"
+x = 255
+y = 390
+w = 55
+h = 55
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "entn6"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "type6"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "tEntity6"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80

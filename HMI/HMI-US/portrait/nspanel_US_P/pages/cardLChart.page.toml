@@ -1,0 +1,218 @@
+[page]
+name = "cardLChart"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 262
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 9
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 512
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 313
+y = 5
+w = 7
+h = 475
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 12
+y = 0
+w = 300
+h = 9
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 9
+h = 310
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 400
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 66
+y = 26
+w = 184
+h = 30
+font = "noto-sans-32-sp3"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "vNValues"
+type = "variable"
+
+[[component]]
+name = "strTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "m0"
+type = "hotspot"
+x = 20
+y = 90
+w = 280
+h = 370
+
+[[component]]
+name = "vaXUnit"
+type = "variable"
+
+[[component]]
+name = "vaValue"
+type = "variable"
+
+[[component]]
+name = "vaBottom"
+type = "variable"
+
+[[component]]
+name = "vaLeft"
+type = "variable"
+
+[[component]]
+name = "vaColorL"
+type = "variable"
+
+[[component]]
+name = "vaColorD"
+type = "variable"
+
+[[component]]
+name = "vaMaxY"
+type = "variable"
+
+[[component]]
+name = "vaMaxX"
+type = "variable"
+val = -2147483648
+
+[[component]]
+name = "vaYUnit"
+type = "variable"
+
+[[component]]
+name = "vaMinX"
+type = "variable"
+val = 2147483647
+
+[[component]]
+name = "vaMinY"
+type = "variable"
+val = 2147483647
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80

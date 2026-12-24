@@ -1,0 +1,64 @@
+name: Build HMI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - HMI/HMI-EU/**
+      - HMI/HMI-US/**
+      - HMI/nspanel.tft
+      - HMI/build_us_landscape.py
+      - .devcontainer/Dockerfile
+      - .github/workflows/build-hmi.yml
+  push:
+    branches:
+      - main
+    paths: *paths
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Build the US landscape source folder from the EU version
+        run: python HMI/build_us_landscape.py
+
+      - name: Install nxwright, in the devcontainer's version
+        id: nxwright
+        run: |
+          ref=$(sed -n 's/^ARG NXWRIGHT_REF=//p' .devcontainer/Dockerfile)
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          pip install "https://github.com/nixiewright/nxwright/archive/$ref.tar.gz"
+
+      # Keeps the Nextion firmware, so that not every run downloads it.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/nxwright
+          key: nxwright-${{ steps.nxwright.outputs.ref }}
+
+      - name: Compile the TFT files
+        working-directory: HMI
+        run: |
+          build() {
+            nxwright check "$1"
+            nxwright compile "$1" "$2" --download --overwrite --no-backup
+          }
+          build HMI-EU nspanel.tft
+          build HMI-US/portrait/nspanel_US_P HMI-US/portrait/nspanel_US_P.tft
+          build HMI-US/landscape/nspanel_US_L HMI-US/landscape/nspanel_US_L.tft
+
+      # Pull requests only check that the build works.
+      - uses: stefanzweifel/git-auto-commit-action@v7
+        if: github.event_name != 'pull_request'
+        with:
+          commit_message: Build HMI
+          file_pattern: HMI/HMI-US/landscape/nspanel_US_L HMI/*.tft HMI/HMI-US/*.tft

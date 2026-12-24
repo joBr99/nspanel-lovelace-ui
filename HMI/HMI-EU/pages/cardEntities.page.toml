@@ -1,0 +1,730 @@
+[page]
+name = "cardEntities"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+pic = "picture-0000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 479
+h = 319
+pic = "picture-0000"
+
+[[component]]
+name = "tHeading"
+type = "text"
+x = 111
+y = 26
+w = 227
+h = 30
+font = "noto-sans-32-sp5"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tEntity1"
+type = "text"
+x = 77
+y = 85
+w = 184
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity1"
+txt_maxl = 30
+
+[[component]]
+name = "tEntity2"
+type = "text"
+x = 78
+y = 142
+w = 184
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity2"
+txt_maxl = 30
+
+[[component]]
+name = "tEntity3"
+type = "text"
+x = 78
+y = 198
+w = 184
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity3"
+txt_maxl = 30
+
+[[component]]
+name = "tEntity4"
+type = "text"
+x = 78
+y = 254
+w = 184
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity4"
+txt_maxl = 30
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 25
+y = 84
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "tIcon2"
+type = "text"
+x = 25
+y = 141
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "tIcon3"
+type = "text"
+x = 25
+y = 197
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "tIcon4"
+type = "text"
+x = 25
+y = 254
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "bDown1"
+type = "button"
+x = 377
+y = 75
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bUp1"
+type = "button"
+x = 275
+y = 75
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bStop1"
+type = "button"
+x = 325
+y = 75
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bStop2"
+type = "button"
+x = 326
+y = 132
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bDown2"
+type = "button"
+x = 377
+y = 131
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bUp2"
+type = "button"
+x = 275
+y = 132
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bStop3"
+type = "button"
+x = 326
+y = 185
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bDown3"
+type = "button"
+x = 378
+y = 185
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bUp3"
+type = "button"
+x = 275
+y = 186
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bStop4"
+type = "button"
+x = 326
+y = 241
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bDown4"
+type = "button"
+x = 377
+y = 241
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bUp4"
+type = "button"
+x = 275
+y = 242
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "btOnOff1"
+type = "dual-state-button"
+x = 372
+y = 75
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "btOnOff2"
+type = "dual-state-button"
+x = 373
+y = 132
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "btOnOff3"
+type = "dual-state-button"
+x = 374
+y = 186
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "btOnOff4"
+type = "dual-state-button"
+x = 374
+y = 242
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 500
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 394
+y = 289
+w = 34
+h = 30
+txt = ""
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 0
+y = 290
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "text"
+x = 99
+y = 290
+w = 39
+h = 30
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "mSpecial"
+type = "hotspot"
+x = 308
+y = 0
+w = 83
+h = 67
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "m2"
+type = "hotspot"
+x = 25
+y = 184
+w = 235
+h = 60
+
+[[component]]
+name = "m1"
+type = "hotspot"
+x = 24
+y = 127
+w = 236
+h = 60
+
+[[component]]
+name = "m0"
+type = "hotspot"
+x = 22
+y = 70
+w = 237
+h = 56
+
+[[component]]
+name = "m3"
+type = "hotspot"
+x = 23
+y = 237
+w = 236
+h = 60
+
+[[component]]
+name = "type1"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type2"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type3"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "type4"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "entn1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "entn4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "hSlider1"
+type = "slider"
+x = 275
+y = 79
+w = 100
+h = 43
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "hSlider2"
+type = "slider"
+x = 276
+y = 135
+w = 100
+h = 43
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "hSlider3"
+type = "slider"
+x = 276
+y = 189
+w = 100
+h = 43
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "hSlider4"
+type = "slider"
+x = 274
+y = 244
+w = 100
+h = 43
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "nNum1"
+type = "number"
+x = 378
+y = 76
+w = 46
+h = 50
+bco = "#181c18"
+pco = "#ffffff"
+
+[[component]]
+name = "nNum2"
+type = "number"
+x = 378
+y = 132
+w = 46
+h = 50
+bco = "#181c18"
+pco = "#ffffff"
+
+[[component]]
+name = "nNum3"
+type = "number"
+x = 378
+y = 186
+w = 45
+h = 50
+bco = "#181c18"
+pco = "#ffffff"
+
+[[component]]
+name = "nNum4"
+type = "number"
+x = 378
+y = 242
+w = 44
+h = 50
+bco = "#181c18"
+pco = "#ffffff"
+
+[[component]]
+name = "mSwipeNext"
+type = "hotspot"
+x = 440
+y = 5
+w = 40
+h = 310
+
+[[component]]
+name = "mSwipeUp"
+type = "hotspot"
+x = 12
+y = 0
+w = 426
+h = 9
+
+[[component]]
+name = "mSwipePrev"
+type = "hotspot"
+x = 0
+y = 5
+w = 9
+h = 310
+
+[[component]]
+name = "bText1"
+type = "button"
+x = 261
+y = 74
+w = 166
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "bText2"
+type = "button"
+x = 261
+y = 132
+w = 166
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "bText3"
+type = "button"
+x = 262
+y = 188
+w = 166
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "bText4"
+type = "button"
+x = 262
+y = 244
+w = 166
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#00aaf7"
+xcen = 2
+txt = ""
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "nent1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "nent2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "bNext"
+type = "button"
+x = 391
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "bPrev"
+type = "button"
+x = 9
+y = 16
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""

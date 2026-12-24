@@ -1,0 +1,442 @@
+[page]
+name = "screensaver"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#000000"
+pic = "picture-0000"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 1
+w = 479
+h = 319
+pic = "picture-0000"
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 600
+
+[[component]]
+name = "tTime"
+type = "text"
+x = 52
+y = 25
+w = 376
+h = 112
+font = "NotoSand-Bold-TxtOnly-128"
+bco = "#000000"
+pco = "#ffffff"
+txt = "21:32"
+txt_maxl = 15
+
+[[component]]
+name = "tDate"
+type = "text"
+x = 15
+y = 165
+w = 450
+h = 32
+font = "noto-sans-32-sp5"
+bco = "#000000"
+pco = "#ffffff"
+ycen = 2
+txt = "Tuesday, 08. March 2022"
+txt_maxl = 40
+
+[[component]]
+name = "tMainIcon"
+type = "text"
+x = 41
+y = 208
+w = 70
+h = 66
+font = "NotoSans-Bold"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tMainText"
+type = "text"
+x = 22
+y = 273
+w = 110
+h = 43
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tForecast1"
+type = "text"
+x = 143
+y = 216
+w = 72
+h = 26
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tForecast1Val"
+type = "text"
+x = 140
+y = 282
+w = 71
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tF1Icon"
+type = "text"
+x = 161
+y = 245
+w = 40
+h = 35
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tForecast2"
+type = "text"
+x = 227
+y = 216
+w = 72
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tF2Icon"
+type = "text"
+x = 243
+y = 245
+w = 40
+h = 35
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tForecast2Val"
+type = "text"
+x = 227
+y = 283
+w = 72
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "t10"
+type = "text"
+x = 61
+y = 201
+w = 360
+h = 2
+txt = "|"
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 25
+
+[[component]]
+name = "tAMPM"
+type = "text"
+x = 358
+y = 56
+w = 104
+h = 57
+font = "NotoSans-Bold"
+bco = "#000000"
+pco = "#ffffff"
+txt = "PM"
+
+[[component]]
+name = "tForecast3Val"
+type = "text"
+x = 307
+y = 283
+w = 71
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tF3Icon"
+type = "text"
+x = 324
+y = 245
+w = 40
+h = 35
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tForecast3"
+type = "text"
+x = 308
+y = 216
+w = 72
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tForecast4"
+type = "text"
+x = 389
+y = 216
+w = 72
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tF4Icon"
+type = "text"
+x = 405
+y = 245
+w = 40
+h = 35
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "tForecast4Val"
+type = "text"
+x = 389
+y = 283
+w = 72
+h = 25
+bco = "#000000"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "vaTap"
+type = "variable"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tMainTextAlt"
+type = "text"
+x = 84
+y = 215
+w = 135
+h = 45
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+
+[[component]]
+name = "tMainIconAlt"
+type = "text"
+x = 26
+y = 216
+w = 54
+h = 45
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 50
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 15
+y = 0
+w = 85
+h = 45
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#42719c"
+xcen = 0
+ycen = 0
+txt = ""
+
+[[component]]
+name = "tIcon2"
+type = "text"
+x = 380
+y = 0
+w = 85
+h = 45
+font = "NotoSans-Regular"
+bco = "#000000"
+pco = "#42719c"
+xcen = 2
+ycen = 0
+txt = ""
+
+[[component]]
+name = "tTimeAdd"
+type = "text"
+x = 15
+y = 134
+w = 450
+h = 32
+font = "noto-sans-32-sp5"
+bco = "#000000"
+pco = "#ffffff"
+ycen = 2
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tm0"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "xc1"
+type = "variable"
+
+[[component]]
+name = "yc1"
+type = "variable"
+
+[[component]]
+name = "xc2"
+type = "variable"
+
+[[component]]
+name = "yc2"
+type = "variable"
+
+[[component]]
+name = "ycR"
+type = "variable"
+
+[[component]]
+name = "xcR"
+type = "variable"
+
+[[component]]
+name = "strTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 2
+
+[[component]]
+name = "tMainTextAlt2"
+type = "text"
+x = 84
+y = 265
+w = 135
+h = 45
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+
+[[component]]
+name = "tNotifyHead"
+type = "text"
+x = 15
+y = 207
+w = 450
+h = 58
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+ycen = 0
+txt = ""
+txt_maxl = 35
+
+[[component]]
+name = "tMainIconAlt2"
+type = "text"
+x = 26
+y = 265
+w = 54
+h = 45
+font = "font-03"
+bco = "#000000"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+
+[[component]]
+name = "tNotifyText"
+type = "text"
+x = 15
+y = 264
+w = 450
+h = 47
+bco = "#000000"
+pco = "#ffffff"
+ycen = 0
+txt = ""
+txt_maxl = 120
+isbr = 1
+
+[[component]]
+name = "tm1"
+type = "timer"

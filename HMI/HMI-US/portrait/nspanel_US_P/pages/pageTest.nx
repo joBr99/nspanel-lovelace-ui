@@ -1,0 +1,39 @@
+on pageTest.load:
+  vis p0,0
+
+on b0.down:
+  page cardEntities
+
+on b3.down:
+  recmod=0
+
+on b6.down:
+  page popupShutter
+
+on b4.down:
+  page popupLight
+
+on b5.down:
+  page cardThermo
+
+on b7.down:
+  page cardMedia
+
+on b8.down:
+  dimValue=50
+  page screensaver
+
+on b9.down:
+  page popupNotify
+
+on b10.down:
+  page cardAlarm
+
+on b11.down:
+  page cardGrid
+
+on b1.down:
+  bauds=115200
+
+on b2.down:
+  page cardQR

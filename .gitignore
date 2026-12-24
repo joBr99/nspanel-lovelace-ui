@@ -1,7 +1,8 @@
 __pycache__/
 site/
-# don't add nextion2text
-HMI/Nextion2Text.py
+# don't add project files built from the nxwright source folders
+HMI/**/*.HMI
+HMI/**/*.bak
 
 # dont add panels.yaml
 panels.yaml

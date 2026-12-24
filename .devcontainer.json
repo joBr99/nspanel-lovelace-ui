@@ -1,8 +1,11 @@
 {
   "name": "NSPanel Lovelace UI Home Assistant add-on repository",
-  "image": "ghcr.io/home-assistant/devcontainer:addons",
+  "build": {
+    "dockerfile": ".devcontainer/Dockerfile",
+    "context": ".devcontainer"
+  },
   "appPort": ["7123:8123", "7357:4357"],
-  "postCreateCommand": "apt install -y python3 python3-pip && pip install -r nspanel-lovelace-ui/rootfs/usr/bin/mqtt-manager/requirements.txt --break-system-packages",
+  "postCreateCommand": "pip install -r nspanel-lovelace-ui/rootfs/usr/bin/mqtt-manager/requirements.txt --break-system-packages",
   "postStartCommand": "bash devcontainer_bootstrap",
   "runArgs": ["-e", "GIT_EDITOR=code --wait", "--privileged"],
   "remoteUser":"root",
@@ -10,7 +13,10 @@
     "WORKSPACE_DIRECTORY": "${containerWorkspaceFolder}"
   },
   "extensions": ["timonwong.shellcheck", "esbenp.prettier-vscode"],
-  "mounts": ["type=volume,target=/var/lib/docker"],
+  "mounts": [
+    "type=volume,target=/var/lib/docker",
+    "type=volume,source=nspanel-nxwright-cache,target=/root/.cache/nxwright"
+  ],
   "settings": {
     "terminal.integrated.profiles.linux": {
       "zsh": {
@@ -21,6 +27,9 @@
     "editor.formatOnPaste": false,
     "editor.formatOnSave": true,
     "editor.formatOnType": true,
-    "files.trimTrailingWhitespace": true
+    "files.trimTrailingWhitespace": true,
+    "[nxwright]": {
+      "editor.formatOnSave": false
+    }
   }
 }

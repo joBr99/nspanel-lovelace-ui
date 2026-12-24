@@ -1,0 +1,276 @@
+[page]
+name = "popupLight"
+type = "page"
+x = 0
+y = 0
+w = 320
+h = 480
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 1
+w = 319
+h = 479
+pic = "picture-0000"
+
+[[component]]
+name = "pColorWheel"
+type = "picture"
+x = 67
+y = 89
+w = 245
+h = 245
+pic = "picture-0020"
+
+[[component]]
+name = "tEntity"
+type = "text"
+x = 60
+y = 21
+w = 200
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "tEntity1"
+txt_maxl = 25
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 11
+y = 21
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+
+[[component]]
+name = "b0"
+type = "button"
+x = 266
+y = 14
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "t1"
+type = "text"
+x = 60
+y = 374
+w = 251
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "Brightness"
+txt_maxl = 50
+
+[[component]]
+name = "hBrightness"
+type = "slider"
+x = 12
+y = 409
+w = 300
+h = 44
+sta = 2
+psta = 1
+pic = "picture-0005"
+pic1 = "picture-0004"
+pic2 = "picture-0006"
+
+[[component]]
+name = "btOnOff1"
+type = "dual-state-button"
+x = 12
+y = 142
+w = 50
+h = 50
+sta = 2
+style = 0
+pic = "picture-0001"
+pic2 = "picture-0002"
+pco = "#181c18"
+txt = ""
+
+[[component]]
+name = "t2"
+type = "text"
+x = 10
+y = 374
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#9c9a9c"
+txt = ""
+
+[[component]]
+name = "t3"
+type = "text"
+x = 10
+y = 267
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#9c9a9c"
+txt = ""
+
+[[component]]
+name = "t4"
+type = "text"
+x = 60
+y = 266
+w = 250
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "Temperature"
+txt_maxl = 50
+
+[[component]]
+name = "tTmp"
+type = "text"
+x = 282
+y = 446
+w = 34
+h = 30
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 500
+
+[[component]]
+name = "tInstruction"
+type = "text"
+x = 0
+y = 450
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "text"
+x = 100
+y = 450
+w = 100
+h = 30
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "hTempSlider"
+type = "slider"
+x = 12
+y = 304
+w = 300
+h = 44
+sta = 2
+psta = 1
+pic = "picture-0021"
+pic1 = "picture-0022"
+pic2 = "picture-0006"
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "bColor"
+type = "button"
+x = 12
+y = 89
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "mode"
+type = "variable"
+val = 1
+
+[[component]]
+name = "mode_temp"
+type = "variable"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 12
+y = 57
+w = 141
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = "Color"
+txt_maxl = 50
+
+[[component]]
+name = "tmCooldown"
+type = "timer"
+tim = 300
+en = 0
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "bEffect"
+type = "button"
+x = 12
+y = 195
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""

@@ -1,0 +1,434 @@
+[page]
+name = "popupTimer"
+type = "page"
+x = 0
+y = 0
+w = 480
+h = 320
+bco = "#181c18"
+
+[[component]]
+name = "p0"
+type = "picture"
+x = 0
+y = 0
+w = 480
+h = 320
+pic = "picture-0000"
+
+[[component]]
+name = "tEntity"
+type = "text"
+x = 92
+y = 21
+w = 263
+h = 30
+bco = "#181c18"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 25
+
+[[component]]
+name = "tIcon1"
+type = "text"
+x = 11
+y = 21
+w = 45
+h = 30
+font = "NotoSans-Regular"
+bco = "#181c18"
+pco = "#42719c"
+txt = ""
+
+[[component]]
+name = "b0"
+type = "button"
+x = 397
+y = 8
+w = 50
+h = 50
+style = 0
+font = "NotoSans-Regular"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#ffffff"
+txt = ""
+
+[[component]]
+name = "tc0"
+type = "touch-capture"
+
+[[component]]
+name = "tmSleep"
+type = "timer"
+tim = 1000
+
+[[component]]
+name = "tmSerial"
+type = "timer"
+tim = 50
+
+[[component]]
+name = "strCommand"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 960
+
+[[component]]
+name = "entn"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "mode"
+type = "variable"
+val = 1
+
+[[component]]
+name = "mode_temp"
+type = "variable"
+
+[[component]]
+name = "vaModePos"
+type = "variable"
+
+[[component]]
+name = "vaModeList"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 900
+
+[[component]]
+name = "vaModeCur"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 40
+
+[[component]]
+name = "tSend"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 200
+
+[[component]]
+name = "tTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 80
+
+[[component]]
+name = "tInstruction"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tId"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "vaType"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "tTime"
+type = "text"
+x = 0
+y = 272
+w = 114
+h = 48
+font = "font-03"
+bco = "#181c18"
+pco = "#ffffff"
+txt = "21:32"
+txt_maxl = 15
+
+[[component]]
+name = "tDP"
+type = "text"
+x = 208
+y = 66
+w = 35
+h = 112
+font = "NotoSand-Bold-TxtOnly-128"
+bco = "#181c18"
+pco = "#ffffff"
+txt = ":"
+txt_maxl = 15
+
+[[component]]
+name = "b1"
+type = "button"
+x = 26
+y = 201
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#00aaf7"
+pco2 = "#00aaf7"
+txt = "START"
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "b2"
+type = "button"
+x = 163
+y = 200
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#00aaf7"
+pco2 = "#00aaf7"
+txt = "CANCEL"
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "b3"
+type = "button"
+x = 302
+y = 201
+w = 120
+h = 50
+style = 0
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#00aaf7"
+pco2 = "#00aaf7"
+txt = "PAUSE"
+txt_maxl = 45
+isbr = 1
+
+[[component]]
+name = "va1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "va2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "va3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 15
+
+[[component]]
+name = "n1"
+type = "number"
+x = 77
+y = 67
+w = 132
+h = 111
+font = "NotoSand-Bold-TxtOnly-128"
+bco = "#181c18"
+pco = "#ffffff"
+lenth = 2
+
+[[component]]
+name = "n2"
+type = "number"
+x = 242
+y = 66
+w = 133
+h = 112
+font = "NotoSand-Bold-TxtOnly-128"
+bco = "#181c18"
+pco = "#ffffff"
+lenth = 2
+
+[[component]]
+name = "editable"
+type = "variable"
+val = 1
+
+[[component]]
+name = "strTmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "bZ1P"
+type = "button"
+x = 164
+y = 188
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ1M"
+type = "button"
+x = 163
+y = 260
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ2P"
+type = "button"
+x = 233
+y = 188
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ2M"
+type = "button"
+x = 233
+y = 261
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ3P"
+type = "button"
+x = 302
+y = 188
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ3M"
+type = "button"
+x = 301
+y = 260
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ4P"
+type = "button"
+x = 371
+y = 188
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "bZ4M"
+type = "button"
+x = 371
+y = 261
+w = 50
+h = 50
+style = 0
+font = "font-03"
+bco = "#181c18"
+bco2 = "#393c39"
+pco = "#c6c3c6"
+pco2 = "#c6c3c6"
+txt = ""
+txt_maxl = 5
+isbr = 1
+
+[[component]]
+name = "fToggleEdit"
+type = "button"
+x = 386
+y = 108
+w = 64
+h = 37
+txt = "hidden"
+
+[[component]]
+name = "t0"
+type = "text"
+x = 164
+y = 240
+w = 258
+h = 22
+bco = "#181c18"
+pco = "#ffffff"
+txt = " +/- 1      +/- 5      +/- 10    +/- 15"
+txt_maxl = 60

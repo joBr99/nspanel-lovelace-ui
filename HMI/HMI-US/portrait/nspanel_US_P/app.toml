@@ -1,0 +1,67 @@
+format = 1
+name = "nspanel_US_P"
+language = "nextion_do_not_change_manually"  # use `nxwright language <source-folder> nxlang` to change
+screen = "NX4832F035"
+rotation = 180
+encoding = "utf-8"
+pages = [
+    "pageStartup",
+    "pageTest",
+    "pageIcons",
+    "screensaver",
+    "screensaver2",
+    "cardEntities",
+    "cardGrid",
+    "cardGrid2",
+    "cardThermo",
+    "cardMedia",
+    "cardAlarm",
+    "cardQR",
+    "cardPower",
+    "cardChart",
+    "cardLChart",
+    "popupShutter",
+    "popupLightNew",
+    "popupThermo",
+    "popupFan",
+    "popupNotify",
+    "popupInSel",
+    "popupTimer",
+    "popupLight",
+    "screensaver3",
+]
+pictures = [
+    "picture-0000",
+    "picture-0001",
+    "picture-0002",
+    "picture-0003",
+    "picture-0004",
+    "picture-0005",
+    "picture-0006",
+    "picture-0007",
+    "picture-0008",
+    "picture-0009",
+    "picture-0010",
+    "picture-0011",
+    "picture-0012",
+    "picture-0013",
+    "picture-0014",
+    "picture-0015",
+    "picture-0016",
+    "picture-0017",
+    "picture-0018",
+    "picture-0019",
+    "picture-0020",
+    "picture-0021",
+    "picture-0022",
+    "picture-0023",
+]
+fonts = [
+    "noto-sans-24-sp3",
+    "NotoSans-Regular",
+    "noto-sans-32-sp3",
+    "font-03",
+    "NotoSans-Bold",
+    "NotoSand-Bold-TxtOnly-128",
+    "NotoSansWertiMono",
+]
