@@ -114,6 +114,16 @@ for src, dst in keys.items():
     for lang in langs:
         out[dst[0]][dst[1]][lang] = get_translation(lang, src)
 
+# Keep the translations that were added to the file by hand, such as those of qr.
+path_current = "ioBroker/ioBroker_NSPanel_locales_beta.json"
+if os.path.exists(path_current):
+    with open(path_current, encoding="utf-8") as current_file:
+        for group, names in json.load(current_file).items():
+            for name, translations in names.items():
+                for lang, text in translations.items():
+                    if not out[group][name].get(lang):
+                        out[group][name][lang] = text
+
 #print(json.dumps(out, indent=4, ensure_ascii=False))
 
 with open("ioBroker_NSPanel_locales_beta.json", "wb") as text_file:

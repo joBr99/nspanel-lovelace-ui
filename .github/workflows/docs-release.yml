@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - devel
     paths:
       - docs/**
       - docs-standalone/**
@@ -48,7 +49,9 @@ jobs:
             echo "Standalone docs output not found (tried site-standalone, docs-standalone/site, site, docs-standalone/build, build)."
             exit 1
           fi
+      # The devel branch only checks that the docs build.
       - uses: peaceiris/actions-gh-pages@v4
+        if: github.ref != 'refs/heads/devel'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages

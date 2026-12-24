@@ -7,9 +7,11 @@ on:
   pull_request:
     branches:
       - main
+      - devel
   push:
     branches:
       - main
+      - devel
 
 permissions:
   contents: read
@@ -77,5 +79,6 @@ jobs:
     uses: ./.github/workflows/build-app.yaml
     with:
       app: ${{ matrix.app }}
-      publish: ${{ github.event_name == 'push' }}
+      # The devel branch only checks that the image builds.
+      publish: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     secrets: inherit

@@ -102,7 +102,7 @@ on tmSerial.timer:
                   covx tTmp.txt,featNewSliders,0,0
                 }
               }
-              if(tInstruction.txt=="timeout2")
+              if(tInstruction.txt=="timeout")
               {
                 //set timeout to global var
                 spstr strCommand.txt,tTmp.txt,"~",1

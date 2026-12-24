@@ -24,7 +24,7 @@ The US landscape version is built from the EU one, so do not edit `HMI/HMI-US/la
 python3 HMI/build_us_landscape.py
 ```
 
-On the main branch, a GitHub workflow does this too ([TFT files](#project-and-tft-files)).
+On the main and devel branches, a GitHub workflow does this too ([TFT files](#project-and-tft-files)).
 
 The script needs Python 3.11 or later. It shifts every page 15 pixels to the right, reports the model `us-l`, turns `lcd_dev` off, and removes the screensavers' strip that asks to change the model.
 
@@ -32,4 +32,4 @@ The script needs Python 3.11 or later. It shifts every page 15 pixels to the rig
 
 Built `.HMI` files are ignored by git. If you change one in the Nextion Editor, bring the change back into the source folder, as the next build replaces the file.
 
-After each change to an HMI project on the main branch, a GitHub workflow compiles the TFT files of all three panels, and commits them. To compile one yourself, compile the built `.HMI` file in the Nextion Editor, or use `nxwright compile HMI/HMI-EU HMI/nspanel.tft --overwrite`. nxwright compiles with the firmware of Nextion Editor 1.68.2. Test the result on a panel before you release it.
+After each change to an HMI project on the main or devel branch, a GitHub workflow compiles the TFT files of all three panels, and commits them. To compile one yourself, compile the built `.HMI` file in the Nextion Editor, or use `nxwright compile HMI/HMI-EU HMI/nspanel.tft --overwrite`. nxwright compiles with the firmware of Nextion Editor 1.68.2. Test the result on a panel before you release it.

@@ -194,7 +194,7 @@ on tmSerial.timer:
                   covx tTmp.txt,defaultFontColor,0,0
                 }
               }
-              if(tInstruction.txt=="timeout")
+              if(tInstruction.txt=="timeout2")
               {
                 //set timeout to global var
                 spstr strCommand.txt,tTmp.txt,"~",1
@@ -234,6 +234,10 @@ on tmSerial.timer:
                 if(tId.txt=="screensaver2")
                 {
                   page screensaver2
+                }
+                if(tId.txt=="screensaver3")
+                {
+                  page screensaver3
                 }
                 if(tId.txt=="cardEntities")
                 {
@@ -284,6 +288,10 @@ on tmSerial.timer:
                 if(tId.txt=="cardChart")
                 {
                   page cardChart
+                }
+                if(tId.txt=="cardLChart")
+                {
+                  page cardLChart
                 }
               }
               // end of user code

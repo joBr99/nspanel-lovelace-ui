@@ -323,26 +323,36 @@ on tmSerial.timer:
                 //f1Icon Color
                 spstr strCommand.txt,tTmp.txt,"~",64
                 covx tTmp.txt,f1Icon.pco,0,0
+                //f1Icon intNameEntity
+                spstr strCommand.txt,entn1.txt,"~",62
                 //f2Icon
                 spstr strCommand.txt,f2Icon.txt,"~",69
                 //f2Icon Color
                 spstr strCommand.txt,tTmp.txt,"~",70
                 covx tTmp.txt,f2Icon.pco,0,0
+                //f2Icon intNameEntity
+                spstr strCommand.txt,entn2.txt,"~",68
                 //f3Icon
                 spstr strCommand.txt,f3Icon.txt,"~",75
                 //f3Icon Color
                 spstr strCommand.txt,tTmp.txt,"~",76
                 covx tTmp.txt,f3Icon.pco,0,0
+                //f3Icon intNameEntity
+                spstr strCommand.txt,entn3.txt,"~",74
                 //f4Icon
                 spstr strCommand.txt,f4Icon.txt,"~",81
                 //f4Icon Color
                 spstr strCommand.txt,tTmp.txt,"~",82
                 covx tTmp.txt,f4Icon.pco,0,0
+                //f4Icon intNameEntity
+                spstr strCommand.txt,entn4.txt,"~",80
                 //f5Icon
                 spstr strCommand.txt,f5Icon.txt,"~",87
                 //f5Icon Color
                 spstr strCommand.txt,tTmp.txt,"~",88
                 covx tTmp.txt,f5Icon.pco,0,0
+                //f5Icon intNameEntity
+                spstr strCommand.txt,entn5.txt,"~",86
               }
               if(tInstruction.txt=="notify")
               {
@@ -487,3 +497,93 @@ on tm0.timer:
     xc2.val=tch0
     yc2.val=tch1
   }
+
+on f5Icon.down:
+  tSend.txt="event,buttonPress2,"+entn5.txt+",button"
+  if(entn5.txt=="")
+  {
+    tSend.txt="event,buttonPress2,screensaver,bExit,"+tTmp.txt
+  }
+  //send calc crc
+  btlen tSend.txt,sys0
+  crcrest 1,0xffff // reset CRC
+  crcputh 55 bb
+  crcputs sys0,2
+  crcputs tSend.txt,0
+  //send cmd
+  printh 55 bb
+  prints sys0,2
+  prints tSend.txt,0
+  prints crcval,2
+
+on f4Icon.down:
+  tSend.txt="event,buttonPress2,"+entn4.txt+",button"
+  if(entn4.txt=="")
+  {
+    tSend.txt="event,buttonPress2,screensaver,bExit,"+tTmp.txt
+  }
+  //send calc crc
+  btlen tSend.txt,sys0
+  crcrest 1,0xffff // reset CRC
+  crcputh 55 bb
+  crcputs sys0,2
+  crcputs tSend.txt,0
+  //send cmd
+  printh 55 bb
+  prints sys0,2
+  prints tSend.txt,0
+  prints crcval,2
+
+on f2Icon.down:
+  tSend.txt="event,buttonPress2,"+entn2.txt+",button"
+  if(entn2.txt=="")
+  {
+    tSend.txt="event,buttonPress2,screensaver,bExit,"+tTmp.txt
+  }
+  //send calc crc
+  btlen tSend.txt,sys0
+  crcrest 1,0xffff // reset CRC
+  crcputh 55 bb
+  crcputs sys0,2
+  crcputs tSend.txt,0
+  //send cmd
+  printh 55 bb
+  prints sys0,2
+  prints tSend.txt,0
+  prints crcval,2
+
+on f3Icon.down:
+  tSend.txt="event,buttonPress2,"+entn3.txt+",button"
+  if(entn3.txt=="")
+  {
+    tSend.txt="event,buttonPress2,screensaver,bExit,"+tTmp.txt
+  }
+  //send calc crc
+  btlen tSend.txt,sys0
+  crcrest 1,0xffff // reset CRC
+  crcputh 55 bb
+  crcputs sys0,2
+  crcputs tSend.txt,0
+  //send cmd
+  printh 55 bb
+  prints sys0,2
+  prints tSend.txt,0
+  prints crcval,2
+
+on f1Icon.down:
+  tSend.txt="event,buttonPress2,"+entn1.txt+",button"
+  if(entn1.txt=="")
+  {
+    tSend.txt="event,buttonPress2,screensaver,bExit,"+tTmp.txt
+  }
+  //send calc crc
+  btlen tSend.txt,sys0
+  crcrest 1,0xffff // reset CRC
+  crcputh 55 bb
+  crcputs sys0,2
+  crcputs tSend.txt,0
+  //send cmd
+  printh 55 bb
+  prints sys0,2
+  prints tSend.txt,0
+  prints crcval,2

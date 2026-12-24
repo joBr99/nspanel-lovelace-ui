@@ -472,7 +472,7 @@ on tmSerial.timer:
                 }
                 if(tId.txt=="cardLChart")
                 {
-                  page cardChart
+                  page cardLChart
                 }
               }
               if(tInstruction.txt=="time")

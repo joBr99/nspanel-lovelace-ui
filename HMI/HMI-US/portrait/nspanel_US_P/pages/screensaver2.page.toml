@@ -31,7 +31,7 @@ name = "strCommand"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 1979
+txt_maxl = 1935
 
 [[component]]
 name = "tTime"
@@ -177,14 +177,14 @@ name = "tInstruction"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 50
+txt_maxl = 15
 
 [[component]]
 name = "tTmp"
 type = "variable"
 sta = 1
 txt = ""
-txt_maxl = 50
+txt_maxl = 30
 
 [[component]]
 name = "tSend"
@@ -588,3 +588,38 @@ ycen = 0
 txt = ""
 txt_maxl = 120
 isbr = 1
+
+[[component]]
+name = "entn1"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "entn2"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "entn3"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "entn4"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "entn5"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 14

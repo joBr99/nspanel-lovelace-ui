@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - main
+      - devel
     paths:
       - HMI/code_gen/localization/iobroker.py
       - apps/nspanel-lovelace-ui/luibackend/translations/*
@@ -26,7 +27,7 @@ jobs:
       continue-on-error: false
       run: |
         python HMI/code_gen/localization/iobroker.py
-        mv ioBroker_NSPanel_locales.json ioBroker/ioBroker_NSPanel_locales.json
+        mv ioBroker_NSPanel_locales_beta.json ioBroker/ioBroker_NSPanel_locales_beta.json
         
     - uses: stefanzweifel/git-auto-commit-action@v7
       with:

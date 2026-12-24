@@ -64,4 +64,5 @@ fonts = [
     "NotoSans-Bold",
     "NotoSand-Bold-TxtOnly-128",
     "NotoSansWertiMono",
+    "corners1",
 ]
