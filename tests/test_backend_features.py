@@ -417,6 +417,31 @@ class RenderingTests(unittest.TestCase):
             payload = ha_cards.detail_open('en_US', 'popupLight', 'light.test', 'iid.test', Mock())
             self.assertEqual(payload.split('~')[5], 'disable')
 
+    def test_fan_speed_and_media_shuffle_call_existing_services(self):
+        with patch.dict(sys.modules, {'libs.home_assistant': self.ha}):
+            import ha_control
+        with patch.object(ha_control.libs, 'home_assistant', self.ha, create=True), patch.object(ha_control, 'call_ha_service') as service:
+            for speeds in (3, 4, 6, 100):
+                step = 100 / speeds
+                for speed in range(speeds + 1):
+                    with self.subTest(speeds=speeds, speed=speed):
+                        service.reset_mock()
+                        self.state.update(state='on', attributes={'percentage_step': step})
+                        ha_control.handle_buttons('fan.test', 'number-set', str(speed))
+                        percentage = int(speed * step)
+                        service.assert_called_once_with('fan.test', 'set_percentage', service_data={'percentage': percentage}, action_context={})
+                        self.state['attributes']['percentage'] = percentage
+                        payload = ha_cards.detail_open('en_US', 'popupFan', 'fan.test', 'iid.test', Mock())
+                        self.assertEqual(payload.split('~')[4:6], [str(speed), str(speeds)])
+            for shuffle in (False, True):
+                service.reset_mock()
+                self.state.update(state='playing', attributes={'shuffle': shuffle})
+                ha_control.handle_buttons('media_player.test', 'media-shuffle', None)
+                service.assert_called_once_with('media_player.test', 'shuffle_set', service_data={'shuffle': not shuffle}, action_context={})
+            service.reset_mock()
+            ha_control.handle_buttons('number.test', 'number-set', '7')
+            service.assert_called_once_with('number.test', 'set_value', service_data={'value': 7}, action_context={})
+
     def test_only_active_detail_updates_and_duplicate_payloads_are_skipped(self):
         stubs = {name: types.ModuleType(name) for name in
                  ('dateutil', 'dateutil.tz', 'babel', 'babel.dates', 'scheduler', 'scheduler.trigger')}

@@ -96,10 +96,16 @@ def handle_buttons(entity_id, btype, value, entity_config=None, action_context=N
             if entity_id.startswith('fan'):
                 attr = libs.home_assistant.get_entity_data(entity_id).get('attributes', [])
                 value = float(value) * float(attr.get('percentage_step', 0))
-            service_data = {
-                "value": int(value)
-            }
-            call_ha_service(entity_id, "set_value", service_data=service_data, action_context=action_context)
+                service = "set_percentage"
+                service_data = {
+                    "percentage": int(value)
+                }
+            else:
+                service = "set_value"
+                service_data = {
+                    "value": int(value)
+                }
+            call_ha_service(entity_id, service, service_data=service_data, action_context=action_context)
         case 'up' | 'stop' | 'down' | 'tiltOpen' | 'tiltStop' | 'tiltClose' | 'media-next' | 'media-back' | 'media-pause' | 'timer-cancel' | 'timer-pause' | 'timer-finish':
             action_service_mapping = {
                 'up': 'open_cover',
@@ -146,7 +152,7 @@ def handle_buttons(entity_id, btype, value, entity_config=None, action_context=N
             service_data = {
                 "shuffle": not suffle
             }
-            call_ha_service(entity_id, "set_value", service_data=service_data, action_context=action_context)
+            call_ha_service(entity_id, "shuffle_set", service_data=service_data, action_context=action_context)
         case 'volumeSlider':
             pos = int(value)
             # HA wants to have this value between 0 and 1 as float
