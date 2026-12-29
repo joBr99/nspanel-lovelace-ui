@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fix the speed slider of the fan popup and the shuffle button of `cardMedia`, which called Home Assistant actions that do not exist.
+
 ## 4.8.14
 
 - Support `navItem1`/`navItem2` on main cards, including status-driven icons and colors, while retaining automatic navigation for unconfigured corners (#1489).
